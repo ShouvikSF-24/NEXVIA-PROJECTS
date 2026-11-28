@@ -1,0 +1,33 @@
+DA-04 FINANCIAL ANALYTICS AND RISK REPORTING SYSTEM
+
+CUSTOMER CREDIT RISK SCORECARD
+
+Model:
+Logistic Regression trained on WoE-transformed credit data.
+
+Score calculation:
+Score = 600 - 50 * Log Odds of Default
+
+Default probability:
+Generated using the trained Logistic Regression model.
+
+Score range:
+300 to 850.
+
+Risk categories:
+Low Risk: Default risk below 15%.
+Medium Risk: Default risk from 15% to below 35%.
+High Risk: Default risk of 35% or higher.
+
+Customer references:
+Anonymized testing record references, not original customer IDs.
+
+Important limitations:
+Risk thresholds are illustrative.
+Model probabilities are not calibrated.
+Scores are intended for academic demonstration.
+They must not be used as standalone lending decisions.
+Scores are clipped to the range 300 to 850.
+
+Base score before clipping:
+599.3785

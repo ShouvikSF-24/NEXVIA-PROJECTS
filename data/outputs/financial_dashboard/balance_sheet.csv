@@ -1,0 +1,9 @@
+﻿account_code,account_name,account_type,balance_amount
+1000,Cash and Bank,Asset,5547174.15
+1100,Accounts Receivable,Asset,0
+1200,Office Equipment,Asset,600000.00
+1250,Accumulated Depreciation,Contra Asset,-180000.00
+2000,Accounts Payable,Liability,0
+2100,Bank Loan,Liability,1500000.00
+3000,Share Capital,Equity,5000000.00
+3100,Retained Earnings,Equity,-532825.85

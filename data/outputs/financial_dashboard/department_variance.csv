@@ -1,0 +1,6 @@
+﻿department_id,department_name,total_budget,total_actual,total_variance,variance_pct,over_budget_months,under_budget_months,overall_status
+3,Operations,4724921.54,4897107.90,172186.36,3.64,7,5,Over Budget
+1,Technology,6348584.65,6975796.97,627212.32,9.88,12,0,Over Budget
+2,Sales and Marketing,4538647.41,4359921.64,-178725.77,-3.94,3,9,Under Budget
+5,Finance,2589529.71,3103606.14,514076.43,19.85,12,0,Over Budget
+4,Human Resources,2303794.58,1716588.26,-587206.32,-25.49,0,12,Under Budget

@@ -1,0 +1,319 @@
+journal_id,entry_date,department_id,description,account_code,debit,credit
+JE000001,2025-04-01,5,Initial share capital,1000,5000000.0,0.0
+JE000001,2025-04-01,5,Initial share capital,3000,0.0,5000000.0
+JE000002,2025-04-01,5,Business bank loan,1000,1500000.0,0.0
+JE000002,2025-04-01,5,Business bank loan,2100,0.0,1500000.0
+JE000003,2025-04-06,1,Office equipment purchase,1200,600000.0,0.0
+JE000003,2025-04-06,1,Office equipment purchase,1000,0.0,600000.0
+JE000004,2025-04-30,2,Monthly service revenue,1000,1177297.36,0.0
+JE000004,2025-04-30,2,Monthly service revenue,4000,0.0,1177297.36
+JE000005,2025-04-30,2,Monthly consulting revenue,1000,343582.24,0.0
+JE000005,2025-04-30,2,Monthly consulting revenue,4100,0.0,343582.24
+JE000006,2025-04-30,1,Monthly employee salaries,5000,446473.34,0.0
+JE000006,2025-04-30,1,Monthly employee salaries,1000,0.0,446473.34
+JE000007,2025-04-30,2,Monthly employee salaries,5000,260921.04,0.0
+JE000007,2025-04-30,2,Monthly employee salaries,1000,0.0,260921.04
+JE000008,2025-04-30,3,Monthly employee salaries,5000,271964.36,0.0
+JE000008,2025-04-30,3,Monthly employee salaries,1000,0.0,271964.36
+JE000009,2025-04-30,4,Monthly employee salaries,5000,150790.46,0.0
+JE000009,2025-04-30,4,Monthly employee salaries,1000,0.0,150790.46
+JE000010,2025-04-30,5,Monthly employee salaries,5000,168213.88,0.0
+JE000010,2025-04-30,5,Monthly employee salaries,1000,0.0,168213.88
+JE000011,2025-04-30,2,Monthly marketing campaign,5100,135024.5,0.0
+JE000011,2025-04-30,2,Monthly marketing campaign,1000,0.0,135024.5
+JE000012,2025-04-30,1,Cloud and technology expenses,5200,110249.09,0.0
+JE000012,2025-04-30,1,Cloud and technology expenses,1000,0.0,110249.09
+JE000013,2025-04-30,3,Monthly operations expenses,5400,121527.02,0.0
+JE000013,2025-04-30,3,Monthly operations expenses,1000,0.0,121527.02
+JE000014,2025-04-30,5,Administrative expenses,5300,78539.9,0.0
+JE000014,2025-04-30,5,Administrative expenses,1000,0.0,78539.9
+JE000015,2025-04-30,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000015,2025-04-30,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000016,2025-04-30,5,Monthly loan interest,5600,12000.0,0.0
+JE000016,2025-04-30,5,Monthly loan interest,1000,0.0,12000.0
+JE000017,2025-05-31,2,Monthly service revenue,1000,1244634.06,0.0
+JE000017,2025-05-31,2,Monthly service revenue,4000,0.0,1244634.06
+JE000018,2025-05-31,2,Monthly consulting revenue,1000,374233.48,0.0
+JE000018,2025-05-31,2,Monthly consulting revenue,4100,0.0,374233.48
+JE000019,2025-05-31,1,Monthly employee salaries,5000,444667.19,0.0
+JE000019,2025-05-31,1,Monthly employee salaries,1000,0.0,444667.19
+JE000020,2025-05-31,2,Monthly employee salaries,5000,253302.43,0.0
+JE000020,2025-05-31,2,Monthly employee salaries,1000,0.0,253302.43
+JE000021,2025-05-31,3,Monthly employee salaries,5000,276435.22,0.0
+JE000021,2025-05-31,3,Monthly employee salaries,1000,0.0,276435.22
+JE000022,2025-05-31,4,Monthly employee salaries,5000,143717.02,0.0
+JE000022,2025-05-31,4,Monthly employee salaries,1000,0.0,143717.02
+JE000023,2025-05-31,5,Monthly employee salaries,5000,154825.29,0.0
+JE000023,2025-05-31,5,Monthly employee salaries,1000,0.0,154825.29
+JE000024,2025-05-31,2,Monthly marketing campaign,5100,137934.18,0.0
+JE000024,2025-05-31,2,Monthly marketing campaign,1000,0.0,137934.18
+JE000025,2025-05-31,1,Cloud and technology expenses,5200,150533.15,0.0
+JE000025,2025-05-31,1,Cloud and technology expenses,1000,0.0,150533.15
+JE000026,2025-05-31,3,Monthly operations expenses,5400,143066.14,0.0
+JE000026,2025-05-31,3,Monthly operations expenses,1000,0.0,143066.14
+JE000027,2025-05-31,5,Administrative expenses,5300,77726.3,0.0
+JE000027,2025-05-31,5,Administrative expenses,1000,0.0,77726.3
+JE000028,2025-05-31,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000028,2025-05-31,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000029,2025-05-31,5,Monthly loan interest,5600,12000.0,0.0
+JE000029,2025-05-31,5,Monthly loan interest,1000,0.0,12000.0
+JE000030,2025-06-30,2,Monthly service revenue,1000,1286154.37,0.0
+JE000030,2025-06-30,2,Monthly service revenue,4000,0.0,1286154.37
+JE000031,2025-06-30,2,Monthly consulting revenue,1000,410841.6,0.0
+JE000031,2025-06-30,2,Monthly consulting revenue,4100,0.0,410841.6
+JE000032,2025-06-30,1,Monthly employee salaries,5000,442430.53,0.0
+JE000032,2025-06-30,1,Monthly employee salaries,1000,0.0,442430.53
+JE000033,2025-06-30,2,Monthly employee salaries,5000,245839.16,0.0
+JE000033,2025-06-30,2,Monthly employee salaries,1000,0.0,245839.16
+JE000034,2025-06-30,3,Monthly employee salaries,5000,284481.83,0.0
+JE000034,2025-06-30,3,Monthly employee salaries,1000,0.0,284481.83
+JE000035,2025-06-30,4,Monthly employee salaries,5000,135135.9,0.0
+JE000035,2025-06-30,4,Monthly employee salaries,1000,0.0,135135.9
+JE000036,2025-06-30,5,Monthly employee salaries,5000,156562.36,0.0
+JE000036,2025-06-30,5,Monthly employee salaries,1000,0.0,156562.36
+JE000037,2025-06-30,2,Monthly marketing campaign,5100,127813.43,0.0
+JE000037,2025-06-30,2,Monthly marketing campaign,1000,0.0,127813.43
+JE000038,2025-06-30,1,Cloud and technology expenses,5200,159580.97,0.0
+JE000038,2025-06-30,1,Cloud and technology expenses,1000,0.0,159580.97
+JE000039,2025-06-30,3,Monthly operations expenses,5400,157725.68,0.0
+JE000039,2025-06-30,3,Monthly operations expenses,1000,0.0,157725.68
+JE000040,2025-06-30,5,Administrative expenses,5300,76291.27,0.0
+JE000040,2025-06-30,5,Administrative expenses,1000,0.0,76291.27
+JE000041,2025-06-30,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000041,2025-06-30,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000042,2025-06-30,5,Monthly loan interest,5600,12000.0,0.0
+JE000042,2025-06-30,5,Monthly loan interest,1000,0.0,12000.0
+JE000043,2025-07-31,2,Monthly service revenue,1000,1160625.09,0.0
+JE000043,2025-07-31,2,Monthly service revenue,4000,0.0,1160625.09
+JE000044,2025-07-31,2,Monthly consulting revenue,1000,372813.61,0.0
+JE000044,2025-07-31,2,Monthly consulting revenue,4100,0.0,372813.61
+JE000045,2025-07-31,1,Monthly employee salaries,5000,412749.36,0.0
+JE000045,2025-07-31,1,Monthly employee salaries,1000,0.0,412749.36
+JE000046,2025-07-31,2,Monthly employee salaries,5000,243897.65,0.0
+JE000046,2025-07-31,2,Monthly employee salaries,1000,0.0,243897.65
+JE000047,2025-07-31,3,Monthly employee salaries,5000,284783.69,0.0
+JE000047,2025-07-31,3,Monthly employee salaries,1000,0.0,284783.69
+JE000048,2025-07-31,4,Monthly employee salaries,5000,138212.08,0.0
+JE000048,2025-07-31,4,Monthly employee salaries,1000,0.0,138212.08
+JE000049,2025-07-31,5,Monthly employee salaries,5000,166460.43,0.0
+JE000049,2025-07-31,5,Monthly employee salaries,1000,0.0,166460.43
+JE000050,2025-07-31,2,Monthly marketing campaign,5100,110600.63,0.0
+JE000050,2025-07-31,2,Monthly marketing campaign,1000,0.0,110600.63
+JE000051,2025-07-31,1,Cloud and technology expenses,5200,166614.26,0.0
+JE000051,2025-07-31,1,Cloud and technology expenses,1000,0.0,166614.26
+JE000052,2025-07-31,3,Monthly operations expenses,5400,139018.56,0.0
+JE000052,2025-07-31,3,Monthly operations expenses,1000,0.0,139018.56
+JE000053,2025-07-31,5,Administrative expenses,5300,75618.33,0.0
+JE000053,2025-07-31,5,Administrative expenses,1000,0.0,75618.33
+JE000054,2025-07-31,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000054,2025-07-31,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000055,2025-07-31,5,Monthly loan interest,5600,12000.0,0.0
+JE000055,2025-07-31,5,Monthly loan interest,1000,0.0,12000.0
+JE000056,2025-08-31,2,Monthly service revenue,1000,1310547.56,0.0
+JE000056,2025-08-31,2,Monthly service revenue,4000,0.0,1310547.56
+JE000057,2025-08-31,2,Monthly consulting revenue,1000,420200.28,0.0
+JE000057,2025-08-31,2,Monthly consulting revenue,4100,0.0,420200.28
+JE000058,2025-08-31,1,Monthly employee salaries,5000,422728.91,0.0
+JE000058,2025-08-31,1,Monthly employee salaries,1000,0.0,422728.91
+JE000059,2025-08-31,2,Monthly employee salaries,5000,248649.84,0.0
+JE000059,2025-08-31,2,Monthly employee salaries,1000,0.0,248649.84
+JE000060,2025-08-31,3,Monthly employee salaries,5000,291731.85,0.0
+JE000060,2025-08-31,3,Monthly employee salaries,1000,0.0,291731.85
+JE000061,2025-08-31,4,Monthly employee salaries,5000,136747.84,0.0
+JE000061,2025-08-31,4,Monthly employee salaries,1000,0.0,136747.84
+JE000062,2025-08-31,5,Monthly employee salaries,5000,157438.24,0.0
+JE000062,2025-08-31,5,Monthly employee salaries,1000,0.0,157438.24
+JE000063,2025-08-31,2,Monthly marketing campaign,5100,80515.36,0.0
+JE000063,2025-08-31,2,Monthly marketing campaign,1000,0.0,80515.36
+JE000064,2025-08-31,1,Cloud and technology expenses,5200,162953.95,0.0
+JE000064,2025-08-31,1,Cloud and technology expenses,1000,0.0,162953.95
+JE000065,2025-08-31,3,Monthly operations expenses,5400,136539.56,0.0
+JE000065,2025-08-31,3,Monthly operations expenses,1000,0.0,136539.56
+JE000066,2025-08-31,5,Administrative expenses,5300,95258.27,0.0
+JE000066,2025-08-31,5,Administrative expenses,1000,0.0,95258.27
+JE000067,2025-08-31,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000067,2025-08-31,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000068,2025-08-31,5,Monthly loan interest,5600,12000.0,0.0
+JE000068,2025-08-31,5,Monthly loan interest,1000,0.0,12000.0
+JE000069,2025-09-30,2,Monthly service revenue,1000,1326303.48,0.0
+JE000069,2025-09-30,2,Monthly service revenue,4000,0.0,1326303.48
+JE000070,2025-09-30,2,Monthly consulting revenue,1000,388896.93,0.0
+JE000070,2025-09-30,2,Monthly consulting revenue,4100,0.0,388896.93
+JE000071,2025-09-30,1,Monthly employee salaries,5000,431864.56,0.0
+JE000071,2025-09-30,1,Monthly employee salaries,1000,0.0,431864.56
+JE000072,2025-09-30,2,Monthly employee salaries,5000,244193.91,0.0
+JE000072,2025-09-30,2,Monthly employee salaries,1000,0.0,244193.91
+JE000073,2025-09-30,3,Monthly employee salaries,5000,272648.21,0.0
+JE000073,2025-09-30,3,Monthly employee salaries,1000,0.0,272648.21
+JE000074,2025-09-30,4,Monthly employee salaries,5000,145629.17,0.0
+JE000074,2025-09-30,4,Monthly employee salaries,1000,0.0,145629.17
+JE000075,2025-09-30,5,Monthly employee salaries,5000,162645.05,0.0
+JE000075,2025-09-30,5,Monthly employee salaries,1000,0.0,162645.05
+JE000076,2025-09-30,2,Monthly marketing campaign,5100,119566.53,0.0
+JE000076,2025-09-30,2,Monthly marketing campaign,1000,0.0,119566.53
+JE000077,2025-09-30,1,Cloud and technology expenses,5200,161199.91,0.0
+JE000077,2025-09-30,1,Cloud and technology expenses,1000,0.0,161199.91
+JE000078,2025-09-30,3,Monthly operations expenses,5400,134430.28,0.0
+JE000078,2025-09-30,3,Monthly operations expenses,1000,0.0,134430.28
+JE000079,2025-09-30,5,Administrative expenses,5300,87678.97,0.0
+JE000079,2025-09-30,5,Administrative expenses,1000,0.0,87678.97
+JE000080,2025-09-30,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000080,2025-09-30,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000081,2025-09-30,5,Monthly loan interest,5600,12000.0,0.0
+JE000081,2025-09-30,5,Monthly loan interest,1000,0.0,12000.0
+JE000082,2025-10-31,2,Monthly service revenue,1000,1294127.35,0.0
+JE000082,2025-10-31,2,Monthly service revenue,4000,0.0,1294127.35
+JE000083,2025-10-31,2,Monthly consulting revenue,1000,378826.97,0.0
+JE000083,2025-10-31,2,Monthly consulting revenue,4100,0.0,378826.97
+JE000084,2025-10-31,1,Monthly employee salaries,5000,404753.22,0.0
+JE000084,2025-10-31,1,Monthly employee salaries,1000,0.0,404753.22
+JE000085,2025-10-31,2,Monthly employee salaries,5000,253101.52,0.0
+JE000085,2025-10-31,2,Monthly employee salaries,1000,0.0,253101.52
+JE000086,2025-10-31,3,Monthly employee salaries,5000,276010.05,0.0
+JE000086,2025-10-31,3,Monthly employee salaries,1000,0.0,276010.05
+JE000087,2025-10-31,4,Monthly employee salaries,5000,141263.28,0.0
+JE000087,2025-10-31,4,Monthly employee salaries,1000,0.0,141263.28
+JE000088,2025-10-31,5,Monthly employee salaries,5000,169985.34,0.0
+JE000088,2025-10-31,5,Monthly employee salaries,1000,0.0,169985.34
+JE000089,2025-10-31,2,Monthly marketing campaign,5100,96375.76,0.0
+JE000089,2025-10-31,2,Monthly marketing campaign,1000,0.0,96375.76
+JE000090,2025-10-31,1,Cloud and technology expenses,5200,104664.22,0.0
+JE000090,2025-10-31,1,Cloud and technology expenses,1000,0.0,104664.22
+JE000091,2025-10-31,3,Monthly operations expenses,5400,109696.87,0.0
+JE000091,2025-10-31,3,Monthly operations expenses,1000,0.0,109696.87
+JE000092,2025-10-31,5,Administrative expenses,5300,74679.69,0.0
+JE000092,2025-10-31,5,Administrative expenses,1000,0.0,74679.69
+JE000093,2025-10-31,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000093,2025-10-31,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000094,2025-10-31,5,Monthly loan interest,5600,12000.0,0.0
+JE000094,2025-10-31,5,Monthly loan interest,1000,0.0,12000.0
+JE000095,2025-11-30,2,Monthly service revenue,1000,1351465.96,0.0
+JE000095,2025-11-30,2,Monthly service revenue,4000,0.0,1351465.96
+JE000096,2025-11-30,2,Monthly consulting revenue,1000,418286.34,0.0
+JE000096,2025-11-30,2,Monthly consulting revenue,4100,0.0,418286.34
+JE000097,2025-11-30,1,Monthly employee salaries,5000,442708.47,0.0
+JE000097,2025-11-30,1,Monthly employee salaries,1000,0.0,442708.47
+JE000098,2025-11-30,2,Monthly employee salaries,5000,259929.41,0.0
+JE000098,2025-11-30,2,Monthly employee salaries,1000,0.0,259929.41
+JE000099,2025-11-30,3,Monthly employee salaries,5000,282454.6,0.0
+JE000099,2025-11-30,3,Monthly employee salaries,1000,0.0,282454.6
+JE000100,2025-11-30,4,Monthly employee salaries,5000,148075.54,0.0
+JE000100,2025-11-30,4,Monthly employee salaries,1000,0.0,148075.54
+JE000101,2025-11-30,5,Monthly employee salaries,5000,156805.88,0.0
+JE000101,2025-11-30,5,Monthly employee salaries,1000,0.0,156805.88
+JE000102,2025-11-30,2,Monthly marketing campaign,5100,81589.85,0.0
+JE000102,2025-11-30,2,Monthly marketing campaign,1000,0.0,81589.85
+JE000103,2025-11-30,1,Cloud and technology expenses,5200,107203.83,0.0
+JE000103,2025-11-30,1,Cloud and technology expenses,1000,0.0,107203.83
+JE000104,2025-11-30,3,Monthly operations expenses,5400,140565.15,0.0
+JE000104,2025-11-30,3,Monthly operations expenses,1000,0.0,140565.15
+JE000105,2025-11-30,5,Administrative expenses,5300,83093.86,0.0
+JE000105,2025-11-30,5,Administrative expenses,1000,0.0,83093.86
+JE000106,2025-11-30,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000106,2025-11-30,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000107,2025-11-30,5,Monthly loan interest,5600,12000.0,0.0
+JE000107,2025-11-30,5,Monthly loan interest,1000,0.0,12000.0
+JE000108,2025-12-31,2,Monthly service revenue,1000,1234833.32,0.0
+JE000108,2025-12-31,2,Monthly service revenue,4000,0.0,1234833.32
+JE000109,2025-12-31,2,Monthly consulting revenue,1000,420131.64,0.0
+JE000109,2025-12-31,2,Monthly consulting revenue,4100,0.0,420131.64
+JE000110,2025-12-31,1,Monthly employee salaries,5000,410876.53,0.0
+JE000110,2025-12-31,1,Monthly employee salaries,1000,0.0,410876.53
+JE000111,2025-12-31,2,Monthly employee salaries,5000,260889.61,0.0
+JE000111,2025-12-31,2,Monthly employee salaries,1000,0.0,260889.61
+JE000112,2025-12-31,3,Monthly employee salaries,5000,283790.85,0.0
+JE000112,2025-12-31,3,Monthly employee salaries,1000,0.0,283790.85
+JE000113,2025-12-31,4,Monthly employee salaries,5000,140801.16,0.0
+JE000113,2025-12-31,4,Monthly employee salaries,1000,0.0,140801.16
+JE000114,2025-12-31,5,Monthly employee salaries,5000,159389.03,0.0
+JE000114,2025-12-31,5,Monthly employee salaries,1000,0.0,159389.03
+JE000115,2025-12-31,2,Monthly marketing campaign,5100,124119.78,0.0
+JE000115,2025-12-31,2,Monthly marketing campaign,1000,0.0,124119.78
+JE000116,2025-12-31,1,Cloud and technology expenses,5200,128945.01,0.0
+JE000116,2025-12-31,1,Cloud and technology expenses,1000,0.0,128945.01
+JE000117,2025-12-31,3,Monthly operations expenses,5400,96135.49,0.0
+JE000117,2025-12-31,3,Monthly operations expenses,1000,0.0,96135.49
+JE000118,2025-12-31,5,Administrative expenses,5300,65900.3,0.0
+JE000118,2025-12-31,5,Administrative expenses,1000,0.0,65900.3
+JE000119,2025-12-31,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000119,2025-12-31,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000120,2025-12-31,5,Monthly loan interest,5600,12000.0,0.0
+JE000120,2025-12-31,5,Monthly loan interest,1000,0.0,12000.0
+JE000121,2026-01-31,2,Monthly service revenue,1000,1497904.56,0.0
+JE000121,2026-01-31,2,Monthly service revenue,4000,0.0,1497904.56
+JE000122,2026-01-31,2,Monthly consulting revenue,1000,481303.69,0.0
+JE000122,2026-01-31,2,Monthly consulting revenue,4100,0.0,481303.69
+JE000123,2026-01-31,1,Monthly employee salaries,5000,438465.24,0.0
+JE000123,2026-01-31,1,Monthly employee salaries,1000,0.0,438465.24
+JE000124,2026-01-31,2,Monthly employee salaries,5000,247976.1,0.0
+JE000124,2026-01-31,2,Monthly employee salaries,1000,0.0,247976.1
+JE000125,2026-01-31,3,Monthly employee salaries,5000,301364.33,0.0
+JE000125,2026-01-31,3,Monthly employee salaries,1000,0.0,301364.33
+JE000126,2026-01-31,4,Monthly employee salaries,5000,147483.02,0.0
+JE000126,2026-01-31,4,Monthly employee salaries,1000,0.0,147483.02
+JE000127,2026-01-31,5,Monthly employee salaries,5000,167364.29,0.0
+JE000127,2026-01-31,5,Monthly employee salaries,1000,0.0,167364.29
+JE000128,2026-01-31,2,Monthly marketing campaign,5100,111455.31,0.0
+JE000128,2026-01-31,2,Monthly marketing campaign,1000,0.0,111455.31
+JE000129,2026-01-31,1,Cloud and technology expenses,5200,121779.32,0.0
+JE000129,2026-01-31,1,Cloud and technology expenses,1000,0.0,121779.32
+JE000130,2026-01-31,3,Monthly operations expenses,5400,96747.37,0.0
+JE000130,2026-01-31,3,Monthly operations expenses,1000,0.0,96747.37
+JE000131,2026-01-31,5,Administrative expenses,5300,105130.12,0.0
+JE000131,2026-01-31,5,Administrative expenses,1000,0.0,105130.12
+JE000132,2026-01-31,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000132,2026-01-31,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000133,2026-01-31,5,Monthly loan interest,5600,12000.0,0.0
+JE000133,2026-01-31,5,Monthly loan interest,1000,0.0,12000.0
+JE000134,2026-02-28,2,Monthly service revenue,1000,1375372.33,0.0
+JE000134,2026-02-28,2,Monthly service revenue,4000,0.0,1375372.33
+JE000135,2026-02-28,2,Monthly consulting revenue,1000,398435.19,0.0
+JE000135,2026-02-28,2,Monthly consulting revenue,4100,0.0,398435.19
+JE000136,2026-02-28,1,Monthly employee salaries,5000,418620.21,0.0
+JE000136,2026-02-28,1,Monthly employee salaries,1000,0.0,418620.21
+JE000137,2026-02-28,2,Monthly employee salaries,5000,257376.59,0.0
+JE000137,2026-02-28,2,Monthly employee salaries,1000,0.0,257376.59
+JE000138,2026-02-28,3,Monthly employee salaries,5000,274739.57,0.0
+JE000138,2026-02-28,3,Monthly employee salaries,1000,0.0,274739.57
+JE000139,2026-02-28,4,Monthly employee salaries,5000,148791.12,0.0
+JE000139,2026-02-28,4,Monthly employee salaries,1000,0.0,148791.12
+JE000140,2026-02-28,5,Monthly employee salaries,5000,168163.57,0.0
+JE000140,2026-02-28,5,Monthly employee salaries,1000,0.0,168163.57
+JE000141,2026-02-28,2,Monthly marketing campaign,5100,130362.41,0.0
+JE000141,2026-02-28,2,Monthly marketing campaign,1000,0.0,130362.41
+JE000142,2026-02-28,1,Cloud and technology expenses,5200,134567.44,0.0
+JE000142,2026-02-28,1,Cloud and technology expenses,1000,0.0,134567.44
+JE000143,2026-02-28,3,Monthly operations expenses,5400,133911.62,0.0
+JE000143,2026-02-28,3,Monthly operations expenses,1000,0.0,133911.62
+JE000144,2026-02-28,5,Administrative expenses,5300,89204.9,0.0
+JE000144,2026-02-28,5,Administrative expenses,1000,0.0,89204.9
+JE000145,2026-02-28,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000145,2026-02-28,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000146,2026-02-28,5,Monthly loan interest,5600,12000.0,0.0
+JE000146,2026-02-28,5,Monthly loan interest,1000,0.0,12000.0
+JE000147,2026-03-31,2,Monthly service revenue,1000,1462760.17,0.0
+JE000147,2026-03-31,2,Monthly service revenue,4000,0.0,1462760.17
+JE000148,2026-03-31,2,Monthly consulting revenue,1000,390617.48,0.0
+JE000148,2026-03-31,2,Monthly consulting revenue,4100,0.0,390617.48
+JE000149,2026-03-31,1,Monthly employee salaries,5000,424156.69,0.0
+JE000149,2026-03-31,1,Monthly employee salaries,1000,0.0,424156.69
+JE000150,2026-03-31,2,Monthly employee salaries,5000,241248.43,0.0
+JE000150,2026-03-31,2,Monthly employee salaries,1000,0.0,241248.43
+JE000151,2026-03-31,3,Monthly employee salaries,5000,285398.09,0.0
+JE000151,2026-03-31,3,Monthly employee salaries,1000,0.0,285398.09
+JE000152,2026-03-31,4,Monthly employee salaries,5000,139941.67,0.0
+JE000152,2026-03-31,4,Monthly employee salaries,1000,0.0,139941.67
+JE000153,2026-03-31,5,Monthly employee salaries,5000,156374.86,0.0
+JE000153,2026-03-31,5,Monthly employee salaries,1000,0.0,156374.86
+JE000154,2026-03-31,2,Monthly marketing campaign,5100,87238.21,0.0
+JE000154,2026-03-31,2,Monthly marketing campaign,1000,0.0,87238.21
+JE000155,2026-03-31,1,Cloud and technology expenses,5200,147011.57,0.0
+JE000155,2026-03-31,1,Cloud and technology expenses,1000,0.0,147011.57
+JE000156,2026-03-31,3,Monthly operations expenses,5400,101941.51,0.0
+JE000156,2026-03-31,3,Monthly operations expenses,1000,0.0,101941.51
+JE000157,2026-03-31,5,Administrative expenses,5300,106256.01,0.0
+JE000157,2026-03-31,5,Administrative expenses,1000,0.0,106256.01
+JE000158,2026-03-31,1,Monthly equipment depreciation,5500,15000.0,0.0
+JE000158,2026-03-31,1,Monthly equipment depreciation,1250,0.0,15000.0
+JE000159,2026-03-31,5,Monthly loan interest,5600,12000.0,0.0
+JE000159,2026-03-31,5,Monthly loan interest,1000,0.0,12000.0

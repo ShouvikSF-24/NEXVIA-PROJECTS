@@ -1,0 +1,18 @@
+﻿account_code,account_name,account_type,total_debit,total_credit,closing_balance
+5100,Marketing Expense,Expense,1342595.95,0.00,1342595.95
+4000,Service Revenue,Revenue,0.00,15722025.61,15722025.61
+3000,Share Capital,Equity,0.00,5000000.00,5000000.00
+3100,Retained Earnings,Equity,0,0,0
+2000,Accounts Payable,Liability,0,0,0
+2100,Bank Loan,Liability,0.00,1500000.00,1500000.00
+1250,Accumulated Depreciation,Contra Asset,0.00,180000.00,180000.00
+4100,Consulting Revenue,Revenue,0.00,4798169.45,4798169.45
+1100,Accounts Receivable,Asset,0,0,0
+1000,Cash and Bank,Asset,27020195.06,21473020.91,5547174.15
+5600,Interest Expense,Expense,144000.00,0.00,144000.00
+5300,Office and Administration,Expense,1015377.92,0.00,1015377.92
+5500,Depreciation Expense,Expense,180000.00,0.00,180000.00
+5000,Employee Salaries,Expense,15204439.07,0.00,15204439.07
+5200,Technology Expense,Expense,1655302.72,0.00,1655302.72
+1200,Office Equipment,Asset,600000.00,0.00,600000.00
+5400,Operations Expense,Expense,1511305.25,0.00,1511305.25

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinCore | Credit Risk Intelligence</title>
+<style>
+:root{
+--bg:#0b1120;--panel:#141e30;--panel2:#19263a;
+--border:#29374d;--text:#edf3fc;--muted:#91a1b8;
+--blue:#61a5fa;--green:#39c995;--red:#ff7185;
+--orange:#f4b65f;--purple:#b18aff
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Segoe UI,Arial,sans-serif}
+header{padding:25px 4%;border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:750}
+.brand span{color:var(--cyan,#42d6cf)}
+.sub,.muted{color:var(--muted);font-size:12px;margin-top:6px}
+main{max-width:1450px;margin:auto;padding:25px 4% 45px}
+.heading{display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+h2{font-size:16px;margin:0}
+h3{font-size:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:13px;padding:19px;min-width:0}
+.klabel{font-size:11px;color:var(--muted)}
+.kvalue{font-size:27px;font-weight:750;margin:12px 0 7px}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.chart{height:260px;width:100%;overflow:hidden}
+.chart svg{width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:600}
+td,th{padding:12px 9px;border-bottom:1px solid var(--border)}
+.table-wrap{overflow-x:auto}
+.good{color:var(--green)}.bad{color:var(--red)}
+select{background:var(--panel2);color:var(--text);
+border:1px solid var(--border);padding:9px;border-radius:7px}
+.legend{font-size:11px;color:var(--muted);display:flex;gap:15px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cell{padding:22px 10px;text-align:center;border-radius:9px}
+.cell strong{font-size:25px;display:block;margin-bottom:5px}
+.cell span{font-size:11px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}
+.two{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="brand">Fin<span>Core</span> / Credit Risk Intelligence</div>
+<div class="sub">CREDIT SCORING · DEFAULT PREDICTION · MODEL VALIDATION</div>
+</div>
+<div class="sub">DA-04 FINANCIAL ANALYTICS<br>Logistic Regression Scorecard</div>
+</header>
+<main>
+<div class="heading">
+<div><h2>Credit risk overview</h2>
+<div class="sub">Out-of-sample model evaluation and customer risk segmentation</div></div>
+<div class="note">Test sample: 6,000 records</div>
+</div>
+
+<section class="grid">
+<div class="card"><div class="klabel">MODEL ACCURACY</div>
+<div class="kvalue" id="accuracy"></div><div class="note">Correct classifications</div></div>
+<div class="card"><div class="klabel">ROC-AUC</div>
+<div class="kvalue" id="auc"></div><div class="note">Discrimination performance</div></div>
+<div class="card"><div class="klabel">DEFAULT RECALL</div>
+<div class="kvalue" id="recall"></div><div class="note">Actual defaults identified</div></div>
+<div class="card"><div class="klabel">DEFAULT PRECISION</div>
+<div class="kvalue" id="precision"></div><div class="note">Predicted defaults that were actual defaults</div></div>
+</section>
+
+<div class="two">
+<div class="card">
+<h3>Confusion matrix</h3>
+<div class="matrix" id="matrix"></div>
+<div class="note" style="margin-top:14px">
+Threshold: 0.50 · TN: true negatives · FP: false positives ·
+FN: false negatives · TP: true positives
+</div>
+</div>
+<div class="card">
+<h3>Customer risk segmentation</h3>
+<div class="chart" id="riskChart"></div>
+<div class="legend">
+<span><i class="dot" style="background:#39c995"></i>Low</span>
+<span><i class="dot" style="background:#f4b65f"></i>Medium</span>
+<span><i class="dot" style="background:#ff7185"></i>High</span>
+</div>
+</div>
+</div>
+
+<div class="two">
+<div class="card">
+<h3>Credit score distribution</h3>
+<div class="chart" id="scoreChart"></div>
+<div class="note">Customer scorecard grouped into 25-point score bands.</div>
+</div>
+<div class="card">
+<h3>Default probability distribution</h3>
+<div class="chart" id="probChart"></div>
+<div class="note">Predicted probabilities across the test dataset.</div>
+</div>
+</div>
+
+<div class="two">
+<div class="card">
+<h3>Logistic Regression coefficients</h3>
+<div class="chart" id="coefficientChart"></div>
+<div class="note">Coefficient direction indicates association with the model's log odds. It is not a causal explanation.</div>
+</div>
+<div class="card">
+<h3>Average absolute scorecard contributions</h3>
+<div class="chart" id="contributionChart"></div>
+<div class="note">Average absolute points across customer records. This measures contribution magnitude, not direction.</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>Risk category performance</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Customers</th>
+<th>Average score</th><th>Actual defaults</th>
+<th>Actual default rate</th><th>Predicted default rate</th>
+</tr></thead><tbody id="riskTable"></tbody>
+</table></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<div class="heading"><h3>Customer scorecard sample</h3>
+<select id="riskFilter">
+<option value="all">All risk categories</option>
+<option value="High">High risk</option>
+<option value="Medium">Medium risk</option>
+<option value="Low">Low risk</option>
+</select></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Reference</th><th>Score</th><th>Risk category</th>
+<th>Default probability</th><th>Prediction</th><th>Top risk factors</th>
+</tr></thead><tbody id="customerTable"></tbody></table></div>
+<div class="note" style="margin-top:12px">
+First 100 records shown. This is a sample from the existing test scorecard.
+</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>Dataset default distribution</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Default status</th><th>Customers</th><th>Percentage</th></tr></thead>
+<tbody id="edaTable"></tbody>
+</table></div>
+</div>
+
+<div class="note" style="margin-top:18px">
+Model: Logistic Regression · Training records: 24,000 ·
+Testing records: 6,000 · Features: 23 ·
+Validation status: <strong id="status"></strong>
+</div>
+<footer>FinCore · DA-04 Credit Risk Intelligence · Existing validated model outputs</footer>
+</main>
+<script>
+const D={"metrics": {"model": "Logistic Regression", "training_records": 24000, "testing_records": 6000, "features": 23, "class_weight": "balanced", "classification_threshold": 0.5, "accuracy": 0.7661666666666667, "precision": 0.4761006289308176, "recall": 0.5704596834966089, "f1_score": 0.519026396983202, "roc_auc": 0.7658223071466204, "pr_auc": 0.5350828569257955}, "validation": {"pipeline_status": "PASSED", "test_records": 6000, "actual_defaults": 1327, "actual_non_defaults": 4673, "roc_auc": 0.7658223071466204, "accuracy": 0.7661666666666667, "precision": 0.4761006289308176, "recall": 0.5704596834966089, "f1_score": 0.519026396983202, "risk_categories": {"Low": 43, "Medium": 2560, "High": 3397}}, "risk_summary": [{"Risk_Category": "Low", "Customer_Count": "43", "Average_Score": "693.44", "Average_Default_Risk": "13.39", "Customer_Percentage": "0.72"}, {"Risk_Category": "Medium", "Customer_Count": "2560", "Average_Score": "650.6", "Average_Default_Risk": "27.01", "Customer_Percentage": "42.67"}, {"Risk_Category": "High", "Customer_Count": "3397", "Average_Score": "579.99", "Average_Default_Risk": "56.49", "Customer_Percentage": "56.62"}], "risk_performance": [{"Risk_Category": "Low", "Customer_Count": "43", "Actual_Defaults": "3", "Predicted_Defaults": "0", "Average_Predicted_Risk": "13.39", "Average_Credit_Score": "693.44", "Actual_Default_Rate": "6.98", "Predicted_Default_Rate": "0.0", "Customer_Percentage": "0.72"}, {"Risk_Category": "Medium", "Customer_Count": "2560", "Actual_Defaults": "232", "Predicted_Defaults": "0", "Average_Predicted_Risk": "27.01", "Average_Credit_Score": "650.6", "Actual_Default_Rate": "9.06", "Predicted_Default_Rate": "0.0", "Customer_Percentage": "42.67"}, {"Risk_Category": "High", "Customer_Count": "3397", "Actual_Defaults": "1092", "Predicted_Defaults": "1590", "Average_Predicted_Risk": "56.49", "Average_Credit_Score": "579.99", "Actual_Default_Rate": "32.15", "Predicted_Default_Rate": "46.81", "Customer_Percentage": "56.62"}], "scorecard": [{"Customer_Reference": "TEST-00001", "Default_Probability": "0.398526", "Predicted_Default": "0", "Credit_Risk_Score": "621", "Raw_Credit_Score": "620.58", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, PAY_AMT2, SEX"}, {"Customer_Reference": "TEST-00002", "Default_Probability": "0.439832", "Predicted_Default": "0", "Credit_Risk_Score": "612", "Raw_Credit_Score": "612.09", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT1, PAY_AMT3, PAY_AMT2"}, {"Customer_Reference": "TEST-00003", "Default_Probability": "0.411319", "Predicted_Default": "0", "Credit_Risk_Score": "618", "Raw_Credit_Score": "617.93", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, SEX, EDUCATION"}, {"Customer_Reference": "TEST-00004", "Default_Probability": "0.172898", "Predicted_Default": "0", "Credit_Risk_Score": "678", "Raw_Credit_Score": "678.26", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, AGE"}, {"Customer_Reference": "TEST-00005", "Default_Probability": "0.159517", "Predicted_Default": "0", "Credit_Risk_Score": "683", "Raw_Credit_Score": "683.09", "Risk_Category": "Medium", "Top_Risk_Factors": "MARRIAGE, EDUCATION, BILL_AMT1"}, {"Customer_Reference": "TEST-00006", "Default_Probability": "0.586454", "Predicted_Default": "1", "Credit_Risk_Score": "583", "Raw_Credit_Score": "582.53", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_AMT1, BILL_AMT3"}, {"Customer_Reference": "TEST-00007", "Default_Probability": "0.303974", "Predicted_Default": "0", "Credit_Risk_Score": "641", "Raw_Credit_Score": "641.42", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, SEX"}, {"Customer_Reference": "TEST-00008", "Default_Probability": "0.170095", "Predicted_Default": "0", "Credit_Risk_Score": "679", "Raw_Credit_Score": "679.25", "Risk_Category": "Medium", "Top_Risk_Factors": "SEX, EDUCATION, BILL_AMT6"}, {"Customer_Reference": "TEST-00009", "Default_Probability": "0.274874", "Predicted_Default": "0", "Credit_Risk_Score": "649", "Raw_Credit_Score": "648.5", "Risk_Category": "Medium", "Top_Risk_Factors": "PAY_AMT1, BILL_AMT3, MARRIAGE"}, {"Customer_Reference": "TEST-00010", "Default_Probability": "0.383521", "Predicted_Default": "0", "Credit_Risk_Score": "624", "Raw_Credit_Score": "623.73", "Risk_Category": "High", "Top_Risk_Factors": "BILL_AMT3, SEX, EDUCATION"}, {"Customer_Reference": "TEST-00011", "Default_Probability": "0.619316", "Predicted_Default": "1", "Credit_Risk_Score": "576", "Raw_Credit_Score": "575.67", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_AMT1, PAY_AMT3"}, {"Customer_Reference": "TEST-00012", "Default_Probability": "0.449594", "Predicted_Default": "0", "Credit_Risk_Score": "610", "Raw_Credit_Score": "610.12", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT1, PAY_AMT3, PAY_AMT2"}, {"Customer_Reference": "TEST-00013", "Default_Probability": "0.465082", "Predicted_Default": "0", "Credit_Risk_Score": "607", "Raw_Credit_Score": "607.0", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT1, PAY_AMT3, PAY_AMT2"}, {"Customer_Reference": "TEST-00014", "Default_Probability": "0.222679", "Predicted_Default": "0", "Credit_Risk_Score": "663", "Raw_Credit_Score": "662.51", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, SEX"}, {"Customer_Reference": "TEST-00015", "Default_Probability": "0.216106", "Predicted_Default": "0", "Credit_Risk_Score": "664", "Raw_Credit_Score": "664.43", "Risk_Category": "Medium", "Top_Risk_Factors": "PAY_AMT6, BILL_AMT1, PAY_AMT3"}, {"Customer_Reference": "TEST-00016", "Default_Probability": "0.851796", "Predicted_Default": "1", "Credit_Risk_Score": "513", "Raw_Credit_Score": "512.56", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00017", "Default_Probability": "0.135162", "Predicted_Default": "0", "Credit_Risk_Score": "693", "Raw_Credit_Score": "692.8", "Risk_Category": "Low", "Top_Risk_Factors": "SEX, BILL_AMT4"}, {"Customer_Reference": "TEST-00018", "Default_Probability": "0.562411", "Predicted_Default": "1", "Credit_Risk_Score": "587", "Raw_Credit_Score": "587.45", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_AMT3, BILL_AMT3"}, {"Customer_Reference": "TEST-00019", "Default_Probability": "0.244824", "Predicted_Default": "0", "Credit_Risk_Score": "656", "Raw_Credit_Score": "656.32", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, SEX"}, {"Customer_Reference": "TEST-00020", "Default_Probability": "0.561132", "Predicted_Default": "1", "Credit_Risk_Score": "588", "Raw_Credit_Score": "587.71", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, PAY_AMT1, PAY_AMT3"}, {"Customer_Reference": "TEST-00021", "Default_Probability": "0.206157", "Predicted_Default": "0", "Credit_Risk_Score": "667", "Raw_Credit_Score": "667.41", "Risk_Category": "Medium", "Top_Risk_Factors": "MARRIAGE, EDUCATION, BILL_AMT1"}, {"Customer_Reference": "TEST-00022", "Default_Probability": "0.235197", "Predicted_Default": "0", "Credit_Risk_Score": "659", "Raw_Credit_Score": "658.96", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, SEX"}, {"Customer_Reference": "TEST-00023", "Default_Probability": "0.332366", "Predicted_Default": "0", "Credit_Risk_Score": "635", "Raw_Credit_Score": "634.88", "Risk_Category": "Medium", "Top_Risk_Factors": "PAY_AMT3, PAY_AMT2, LIMIT_BAL"}, {"Customer_Reference": "TEST-00024", "Default_Probability": "0.418821", "Predicted_Default": "0", "Credit_Risk_Score": "616", "Raw_Credit_Score": "616.38", "Risk_Category": "High", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, LIMIT_BAL"}, {"Customer_Reference": "TEST-00025", "Default_Probability": "0.413017", "Predicted_Default": "0", "Credit_Risk_Score": "618", "Raw_Credit_Score": "617.58", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, MARRIAGE, EDUCATION"}, {"Customer_Reference": "TEST-00026", "Default_Probability": "0.410397", "Predicted_Default": "0", "Credit_Risk_Score": "618", "Raw_Credit_Score": "618.12", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, SEX, MARRIAGE"}, {"Customer_Reference": "TEST-00027", "Default_Probability": "0.400886", "Predicted_Default": "0", "Credit_Risk_Score": "620", "Raw_Credit_Score": "620.09", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, BILL_AMT3, MARRIAGE"}, {"Customer_Reference": "TEST-00028", "Default_Probability": "0.279233", "Predicted_Default": "0", "Credit_Risk_Score": "647", "Raw_Credit_Score": "647.41", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, SEX, BILL_AMT1"}, {"Customer_Reference": "TEST-00029", "Default_Probability": "0.964343", "Predicted_Default": "1", "Credit_Risk_Score": "435", "Raw_Credit_Score": "435.13", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00030", "Default_Probability": "0.611899", "Predicted_Default": "1", "Credit_Risk_Score": "577", "Raw_Credit_Score": "577.23", "Risk_Category": "High", "Top_Risk_Factors": "PAY_6, PAY_3, PAY_5"}, {"Customer_Reference": "TEST-00031", "Default_Probability": "0.452869", "Predicted_Default": "0", "Credit_Risk_Score": "609", "Raw_Credit_Score": "609.45", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT1, PAY_AMT3, PAY_AMT2"}, {"Customer_Reference": "TEST-00032", "Default_Probability": "0.368802", "Predicted_Default": "0", "Credit_Risk_Score": "627", "Raw_Credit_Score": "626.87", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, MARRIAGE, EDUCATION"}, {"Customer_Reference": "TEST-00033", "Default_Probability": "0.936498", "Predicted_Default": "1", "Credit_Risk_Score": "465", "Raw_Credit_Score": "465.45", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00034", "Default_Probability": "0.431863", "Predicted_Default": "0", "Credit_Risk_Score": "614", "Raw_Credit_Score": "613.71", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, SEX, PAY_AMT4"}, {"Customer_Reference": "TEST-00035", "Default_Probability": "0.329263", "Predicted_Default": "0", "Credit_Risk_Score": "636", "Raw_Credit_Score": "635.58", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, MARRIAGE"}, {"Customer_Reference": "TEST-00036", "Default_Probability": "0.250847", "Predicted_Default": "0", "Credit_Risk_Score": "655", "Raw_Credit_Score": "654.7", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, SEX"}, {"Customer_Reference": "TEST-00037", "Default_Probability": "0.222929", "Predicted_Default": "0", "Credit_Risk_Score": "662", "Raw_Credit_Score": "662.43", "Risk_Category": "Medium", "Top_Risk_Factors": "SEX, PAY_AMT4, PAY_AMT3"}, {"Customer_Reference": "TEST-00038", "Default_Probability": "0.407699", "Predicted_Default": "0", "Credit_Risk_Score": "619", "Raw_Credit_Score": "618.67", "Risk_Category": "High", "Top_Risk_Factors": "PAY_3, BILL_AMT3, PAY_AMT2"}, {"Customer_Reference": "TEST-00039", "Default_Probability": "0.235763", "Predicted_Default": "0", "Credit_Risk_Score": "659", "Raw_Credit_Score": "658.8", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, PAY_AMT6, BILL_AMT1"}, {"Customer_Reference": "TEST-00040", "Default_Probability": "0.745942", "Predicted_Default": "1", "Credit_Risk_Score": "546", "Raw_Credit_Score": "546.15", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, LIMIT_BAL"}, {"Customer_Reference": "TEST-00041", "Default_Probability": "0.226831", "Predicted_Default": "0", "Credit_Risk_Score": "661", "Raw_Credit_Score": "661.31", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, SEX"}, {"Customer_Reference": "TEST-00042", "Default_Probability": "0.907713", "Predicted_Default": "1", "Credit_Risk_Score": "486", "Raw_Credit_Score": "485.7", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_3, PAY_4"}, {"Customer_Reference": "TEST-00043", "Default_Probability": "0.451702", "Predicted_Default": "0", "Credit_Risk_Score": "610", "Raw_Credit_Score": "609.69", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT3, LIMIT_BAL, BILL_AMT3"}, {"Customer_Reference": "TEST-00044", "Default_Probability": "0.347047", "Predicted_Default": "0", "Credit_Risk_Score": "632", "Raw_Credit_Score": "631.6", "Risk_Category": "Medium", "Top_Risk_Factors": "LIMIT_BAL, EDUCATION, AGE"}, {"Customer_Reference": "TEST-00045", "Default_Probability": "0.345445", "Predicted_Default": "0", "Credit_Risk_Score": "632", "Raw_Credit_Score": "631.96", "Risk_Category": "Medium", "Top_Risk_Factors": "SEX, EDUCATION, AGE"}, {"Customer_Reference": "TEST-00046", "Default_Probability": "0.295069", "Predicted_Default": "0", "Credit_Risk_Score": "644", "Raw_Credit_Score": "643.54", "Risk_Category": "Medium", "Top_Risk_Factors": "SEX, PAY_AMT4, PAY_AMT6"}, {"Customer_Reference": "TEST-00047", "Default_Probability": "0.340534", "Predicted_Default": "0", "Credit_Risk_Score": "633", "Raw_Credit_Score": "633.05", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, MARRIAGE, PAY_AMT4"}, {"Customer_Reference": "TEST-00048", "Default_Probability": "0.811609", "Predicted_Default": "1", "Credit_Risk_Score": "527", "Raw_Credit_Score": "526.98", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_3, PAY_AMT2"}, {"Customer_Reference": "TEST-00049", "Default_Probability": "0.28925", "Predicted_Default": "0", "Credit_Risk_Score": "645", "Raw_Credit_Score": "644.95", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, SEX"}, {"Customer_Reference": "TEST-00050", "Default_Probability": "0.447046", "Predicted_Default": "0", "Credit_Risk_Score": "611", "Raw_Credit_Score": "610.63", "Risk_Category": "High", "Top_Risk_Factors": "PAY_6, PAY_5, LIMIT_BAL"}, {"Customer_Reference": "TEST-00051", "Default_Probability": "0.772781", "Predicted_Default": "1", "Credit_Risk_Score": "539", "Raw_Credit_Score": "538.8", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, LIMIT_BAL, PAY_AMT1"}, {"Customer_Reference": "TEST-00052", "Default_Probability": "0.261187", "Predicted_Default": "0", "Credit_Risk_Score": "652", "Raw_Credit_Score": "651.99", "Risk_Category": "Medium", "Top_Risk_Factors": "MARRIAGE, PAY_AMT4, EDUCATION"}, {"Customer_Reference": "TEST-00053", "Default_Probability": "0.949375", "Predicted_Default": "1", "Credit_Risk_Score": "453", "Raw_Credit_Score": "453.43", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00054", "Default_Probability": "0.91863", "Predicted_Default": "1", "Credit_Risk_Score": "479", "Raw_Credit_Score": "478.81", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00055", "Default_Probability": "0.41023", "Predicted_Default": "0", "Credit_Risk_Score": "618", "Raw_Credit_Score": "618.15", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, BILL_AMT3, SEX"}, {"Customer_Reference": "TEST-00056", "Default_Probability": "0.240872", "Predicted_Default": "0", "Credit_Risk_Score": "657", "Raw_Credit_Score": "657.4", "Risk_Category": "Medium", "Top_Risk_Factors": "MARRIAGE, EDUCATION, BILL_AMT2"}, {"Customer_Reference": "TEST-00057", "Default_Probability": "0.371537", "Predicted_Default": "0", "Credit_Risk_Score": "626", "Raw_Credit_Score": "626.28", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, MARRIAGE, PAY_AMT4"}, {"Customer_Reference": "TEST-00058", "Default_Probability": "0.184958", "Predicted_Default": "0", "Credit_Risk_Score": "674", "Raw_Credit_Score": "674.16", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT1, BILL_AMT5, BILL_AMT4"}, {"Customer_Reference": "TEST-00059", "Default_Probability": "0.215242", "Predicted_Default": "0", "Credit_Risk_Score": "665", "Raw_Credit_Score": "664.68", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, SEX, MARRIAGE"}, {"Customer_Reference": "TEST-00060", "Default_Probability": "0.944926", "Predicted_Default": "1", "Credit_Risk_Score": "458", "Raw_Credit_Score": "457.88", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00061", "Default_Probability": "0.357644", "Predicted_Default": "0", "Credit_Risk_Score": "629", "Raw_Credit_Score": "629.28", "Risk_Category": "High", "Top_Risk_Factors": "SEX, PAY_AMT4, PAY_AMT6"}, {"Customer_Reference": "TEST-00062", "Default_Probability": "0.861581", "Predicted_Default": "1", "Credit_Risk_Score": "509", "Raw_Credit_Score": "508.58", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, LIMIT_BAL, BILL_AMT3"}, {"Customer_Reference": "TEST-00063", "Default_Probability": "0.651275", "Predicted_Default": "1", "Credit_Risk_Score": "569", "Raw_Credit_Score": "568.77", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_AMT1, LIMIT_BAL"}, {"Customer_Reference": "TEST-00064", "Default_Probability": "0.187289", "Predicted_Default": "0", "Credit_Risk_Score": "673", "Raw_Credit_Score": "673.39", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, PAY_AMT3"}, {"Customer_Reference": "TEST-00065", "Default_Probability": "0.388082", "Predicted_Default": "0", "Credit_Risk_Score": "623", "Raw_Credit_Score": "622.77", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT1, PAY_AMT3, PAY_AMT2"}, {"Customer_Reference": "TEST-00066", "Default_Probability": "0.238873", "Predicted_Default": "0", "Credit_Risk_Score": "658", "Raw_Credit_Score": "657.94", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, SEX, MARRIAGE"}, {"Customer_Reference": "TEST-00067", "Default_Probability": "0.647178", "Predicted_Default": "1", "Credit_Risk_Score": "570", "Raw_Credit_Score": "569.67", "Risk_Category": "High", "Top_Risk_Factors": "PAY_6, PAY_3, LIMIT_BAL"}, {"Customer_Reference": "TEST-00068", "Default_Probability": "0.939426", "Predicted_Default": "1", "Credit_Risk_Score": "463", "Raw_Credit_Score": "462.93", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00069", "Default_Probability": "0.263096", "Predicted_Default": "0", "Credit_Risk_Score": "651", "Raw_Credit_Score": "651.5", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT1, BILL_AMT5, PAY_AMT1"}, {"Customer_Reference": "TEST-00070", "Default_Probability": "0.388522", "Predicted_Default": "0", "Credit_Risk_Score": "623", "Raw_Credit_Score": "622.68", "Risk_Category": "High", "Top_Risk_Factors": "PAY_3, PAY_AMT2, MARRIAGE"}, {"Customer_Reference": "TEST-00071", "Default_Probability": "0.403186", "Predicted_Default": "0", "Credit_Risk_Score": "620", "Raw_Credit_Score": "619.61", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, SEX, MARRIAGE"}, {"Customer_Reference": "TEST-00072", "Default_Probability": "0.192673", "Predicted_Default": "0", "Credit_Risk_Score": "672", "Raw_Credit_Score": "671.64", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, AGE"}, {"Customer_Reference": "TEST-00073", "Default_Probability": "0.187361", "Predicted_Default": "0", "Credit_Risk_Score": "673", "Raw_Credit_Score": "673.36", "Risk_Category": "Medium", "Top_Risk_Factors": "MARRIAGE, EDUCATION, BILL_AMT6"}, {"Customer_Reference": "TEST-00074", "Default_Probability": "0.901562", "Predicted_Default": "1", "Credit_Risk_Score": "489", "Raw_Credit_Score": "489.26", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_3, PAY_4"}, {"Customer_Reference": "TEST-00075", "Default_Probability": "0.332515", "Predicted_Default": "0", "Credit_Risk_Score": "635", "Raw_Credit_Score": "634.84", "Risk_Category": "Medium", "Top_Risk_Factors": "SEX, EDUCATION, PAY_AMT4"}, {"Customer_Reference": "TEST-00076", "Default_Probability": "0.411842", "Predicted_Default": "0", "Credit_Risk_Score": "618", "Raw_Credit_Score": "617.82", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, MARRIAGE, PAY_AMT6"}, {"Customer_Reference": "TEST-00077", "Default_Probability": "0.290883", "Predicted_Default": "0", "Credit_Risk_Score": "645", "Raw_Credit_Score": "644.55", "Risk_Category": "Medium", "Top_Risk_Factors": "PAY_AMT3, PAY_AMT2, BILL_AMT1"}, {"Customer_Reference": "TEST-00078", "Default_Probability": "0.309499", "Predicted_Default": "0", "Credit_Risk_Score": "640", "Raw_Credit_Score": "640.12", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT1, EDUCATION, PAY_AMT6"}, {"Customer_Reference": "TEST-00079", "Default_Probability": "0.377993", "Predicted_Default": "0", "Credit_Risk_Score": "625", "Raw_Credit_Score": "624.9", "Risk_Category": "High", "Top_Risk_Factors": "PAY_5, BILL_AMT3, BILL_AMT1"}, {"Customer_Reference": "TEST-00080", "Default_Probability": "0.399699", "Predicted_Default": "0", "Credit_Risk_Score": "620", "Raw_Credit_Score": "620.34", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT1, BILL_AMT3, MARRIAGE"}, {"Customer_Reference": "TEST-00081", "Default_Probability": "0.879024", "Predicted_Default": "1", "Credit_Risk_Score": "501", "Raw_Credit_Score": "500.84", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_AMT1, PAY_AMT3"}, {"Customer_Reference": "TEST-00082", "Default_Probability": "0.283039", "Predicted_Default": "0", "Credit_Risk_Score": "646", "Raw_Credit_Score": "646.47", "Risk_Category": "Medium", "Top_Risk_Factors": "SEX, EDUCATION, BILL_AMT1"}, {"Customer_Reference": "TEST-00083", "Default_Probability": "0.49591", "Predicted_Default": "0", "Credit_Risk_Score": "601", "Raw_Credit_Score": "600.82", "Risk_Category": "High", "Top_Risk_Factors": "PAY_6, PAY_5, BILL_AMT3"}, {"Customer_Reference": "TEST-00084", "Default_Probability": "0.383115", "Predicted_Default": "0", "Credit_Risk_Score": "624", "Raw_Credit_Score": "623.82", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, SEX, EDUCATION"}, {"Customer_Reference": "TEST-00085", "Default_Probability": "0.449594", "Predicted_Default": "0", "Credit_Risk_Score": "610", "Raw_Credit_Score": "610.12", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT1, PAY_AMT3, PAY_AMT2"}, {"Customer_Reference": "TEST-00086", "Default_Probability": "0.448996", "Predicted_Default": "0", "Credit_Risk_Score": "610", "Raw_Credit_Score": "610.24", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, SEX, MARRIAGE"}, {"Customer_Reference": "TEST-00087", "Default_Probability": "0.948838", "Predicted_Default": "1", "Credit_Risk_Score": "454", "Raw_Credit_Score": "453.99", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00088", "Default_Probability": "0.304385", "Predicted_Default": "0", "Credit_Risk_Score": "641", "Raw_Credit_Score": "641.33", "Risk_Category": "Medium", "Top_Risk_Factors": "LIMIT_BAL, EDUCATION, AGE"}, {"Customer_Reference": "TEST-00089", "Default_Probability": "0.353558", "Predicted_Default": "0", "Credit_Risk_Score": "630", "Raw_Credit_Score": "630.17", "Risk_Category": "High", "Top_Risk_Factors": "BILL_AMT3, MARRIAGE, PAY_AMT4"}, {"Customer_Reference": "TEST-00090", "Default_Probability": "0.414401", "Predicted_Default": "0", "Credit_Risk_Score": "617", "Raw_Credit_Score": "617.29", "Risk_Category": "High", "Top_Risk_Factors": "PAY_AMT1, LIMIT_BAL, SEX"}, {"Customer_Reference": "TEST-00091", "Default_Probability": "0.317284", "Predicted_Default": "0", "Credit_Risk_Score": "638", "Raw_Credit_Score": "638.31", "Risk_Category": "Medium", "Top_Risk_Factors": "LIMIT_BAL, EDUCATION, BILL_AMT1"}, {"Customer_Reference": "TEST-00092", "Default_Probability": "0.188672", "Predicted_Default": "0", "Credit_Risk_Score": "673", "Raw_Credit_Score": "672.93", "Risk_Category": "Medium", "Top_Risk_Factors": "BILL_AMT3, BILL_AMT1, AGE"}, {"Customer_Reference": "TEST-00093", "Default_Probability": "0.309824", "Predicted_Default": "0", "Credit_Risk_Score": "640", "Raw_Credit_Score": "640.05", "Risk_Category": "Medium", "Top_Risk_Factors": "LIMIT_BAL, BILL_AMT3, EDUCATION"}, {"Customer_Reference": "TEST-00094", "Default_Probability": "0.922657", "Predicted_Default": "1", "Credit_Risk_Score": "476", "Raw_Credit_Score": "476.05", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_3"}, {"Customer_Reference": "TEST-00095", "Default_Probability": "0.581818", "Predicted_Default": "1", "Credit_Risk_Score": "583", "Raw_Credit_Score": "583.49", "Risk_Category": "High", "Top_Risk_Factors": "PAY_6, PAY_5, LIMIT_BAL"}, {"Customer_Reference": "TEST-00096", "Default_Probability": "0.594833", "Predicted_Default": "1", "Credit_Risk_Score": "581", "Raw_Credit_Score": "580.8", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, LIMIT_BAL, SEX"}, {"Customer_Reference": "TEST-00097", "Default_Probability": "0.386412", "Predicted_Default": "0", "Credit_Risk_Score": "623", "Raw_Credit_Score": "623.12", "Risk_Category": "High", "Top_Risk_Factors": "LIMIT_BAL, SEX, PAY_AMT4"}, {"Customer_Reference": "TEST-00098", "Default_Probability": "0.648064", "Predicted_Default": "1", "Credit_Risk_Score": "569", "Raw_Credit_Score": "569.47", "Risk_Category": "High", "Top_Risk_Factors": "PAY_0, PAY_6, PAY_AMT1"}, {"Customer_Reference": "TEST-00099", "Default_Probability": "0.617468", "Predicted_Default": "1", "Credit_Risk_Score": "576", "Raw_Credit_Score": "576.06", "Risk_Category": "High", "Top_Risk_Factors": "PAY_6, PAY_3, PAY_5"}, {"Customer_Reference": "TEST-00100", "Default_Probability": "0.208049", "Predicted_Default": "0", "Credit_Risk_Score": "667", "Raw_Credit_Score": "666.84", "Risk_Category": "Medium", "Top_Risk_Factors": "MARRIAGE, EDUCATION, BILL_AMT2"}], "score_distribution": [{"range": "350-374", "count": 12}, {"range": "375-399", "count": 5}, {"range": "400-424", "count": 11}, {"range": "425-449", "count": 44}, {"range": "450-474", "count": 149}, {"range": "475-499", "count": 153}, {"range": "500-524", "count": 222}, {"range": "525-549", "count": 232}, {"range": "550-574", "count": 317}, {"range": "575-599", "count": 431}, {"range": "600-624", "count": 1277}, {"range": "625-649", "count": 1920}, {"range": "650-674", "count": 1022}, {"range": "675-699", "count": 202}, {"range": "700-724", "count": 3}], "probability_distribution": [{"range": "0-9%", "count": 0}, {"range": "10-19%", "count": 358}, {"range": "20-29%", "count": 1337}, {"range": "30-39%", "count": 1769}, {"range": "40-49%", "count": 946}, {"range": "50-59%", "count": 350}, {"range": "60-69%", "count": 337}, {"range": "70-79%", "count": 237}, {"range": "80-89%", "count": 351}, {"range": "90-99%", "count": 315}], "coefficients": [{"Feature": "MARRIAGE", "Coefficient": "-1.0065485064122857", "Absolute_Coefficient": "1.0065485064122857"}, {"Feature": "BILL_AMT3", "Coefficient": "0.9136510976661646", "Absolute_Coefficient": "0.9136510976661646"}, {"Feature": "PAY_0", "Coefficient": "-0.7465152070078388", "Absolute_Coefficient": "0.7465152070078388"}, {"Feature": "BILL_AMT1", "Coefficient": "0.7258031437814503", "Absolute_Coefficient": "0.7258031437814503"}, {"Feature": "SEX", "Coefficient": "-0.6619114050288792", "Absolute_Coefficient": "0.6619114050288792"}, {"Feature": "LIMIT_BAL", "Coefficient": "-0.4380891570564826", "Absolute_Coefficient": "0.4380891570564826"}, {"Feature": "EDUCATION", "Coefficient": "-0.4194691355526529", "Absolute_Coefficient": "0.4194691355526529"}, {"Feature": "PAY_AMT1", "Coefficient": "-0.29232022312973976", "Absolute_Coefficient": "0.29232022312973976"}, {"Feature": "PAY_AMT3", "Coefficient": "-0.2603106637036115", "Absolute_Coefficient": "0.2603106637036115"}, {"Feature": "PAY_AMT2", "Coefficient": "-0.2394114405552414", "Absolute_Coefficient": "0.2394114405552414"}, {"Feature": "PAY_6", "Coefficient": "-0.23535306701010675", "Absolute_Coefficient": "0.23535306701010675"}, {"Feature": "PAY_3", "Coefficient": "-0.21531219145761704", "Absolute_Coefficient": "0.21531219145761704"}, {"Feature": "PAY_AMT4", "Coefficient": "-0.1827009583577726", "Absolute_Coefficient": "0.1827009583577726"}, {"Feature": "AGE", "Coefficient": "-0.176877984296642", "Absolute_Coefficient": "0.176877984296642"}, {"Feature": "PAY_5", "Coefficient": "-0.17121989825307474", "Absolute_Coefficient": "0.17121989825307474"}, {"Feature": "PAY_AMT6", "Coefficient": "-0.16556903219532174", "Absolute_Coefficient": "0.16556903219532174"}, {"Feature": "PAY_4", "Coefficient": "-0.1603003806107569", "Absolute_Coefficient": "0.1603003806107569"}, {"Feature": "BILL_AMT2", "Coefficient": "-0.1340592563814852", "Absolute_Coefficient": "0.1340592563814852"}, {"Feature": "PAY_AMT5", "Coefficient": "-0.07666415578523426", "Absolute_Coefficient": "0.07666415578523426"}, {"Feature": "BILL_AMT5", "Coefficient": "0.050999416539102664", "Absolute_Coefficient": "0.050999416539102664"}, {"Feature": "BILL_AMT6", "Coefficient": "-0.04111472267073793", "Absolute_Coefficient": "0.04111472267073793"}, {"Feature": "PAY_2", "Coefficient": "-0.023364354103377106", "Absolute_Coefficient": "0.023364354103377106"}, {"Feature": "BILL_AMT4", "Coefficient": "0.008538914350610006", "Absolute_Coefficient": "0.008538914350610006"}], "feature_contributions": [{"feature": "PAY_0", "average_absolute_points": 27.941}, {"feature": "LIMIT_BAL", "average_absolute_points": 8.303}, {"feature": "PAY_3", "average_absolute_points": 5.009}, {"feature": "PAY_AMT1", "average_absolute_points": 4.43}, {"feature": "BILL_AMT3", "average_absolute_points": 4.27}, {"feature": "PAY_6", "average_absolute_points": 3.912}, {"feature": "PAY_AMT2", "average_absolute_points": 3.542}, {"feature": "MARRIAGE", "average_absolute_points": 3.493}, {"feature": "PAY_AMT3", "average_absolute_points": 3.473}, {"feature": "SEX", "average_absolute_points": 3.412}], "predictions": [{"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.39852587538294687"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.4398321797124611"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.4113190476828648"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.17289769717093442"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.1595171059804883"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.5864535739282275"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.30397396539682103"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.17009471208963792"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.2748744701903772"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.383520975613906"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.6193162410017244"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.4495935798502567"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.46508187271198814"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.22267939558107272"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.21610626980960357"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.8517956464157952"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.13516186413515985"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.5624109409618453"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.24482411631249074"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.56113193570582"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.20615657598815326"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.2351966622684103"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.33236640146597884"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.4188206532551894"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.4130173947545012"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.41039653014715266"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.40088559629088916"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.27923305930098624"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.9643426592932387"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.6118993057670871"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.452869478403146"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.3688021748468831"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.9364981517311721"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.4318632340133071"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.32926335892628317"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.25084738897841957"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.22292892718395954"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.4076992336462618"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.23576302039358926"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.7459424714101254"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.22683130457028447"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.9077132077214253"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.45170240186388566"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.34704690070849004"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.3454446959208056"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.29506933405768554"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.34053400490099595"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.8116086098352414"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.28924989687149094"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.4470459650659625"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.7727811654124068"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.26118712732114974"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.9493752942733549"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.9186304082931885"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.41023045672256847"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.24087233333046898"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.3715367761558338"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.18495846007179245"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.2152417719725689"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.9449261066302173"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.35764375859618375"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.8615810099078755"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.6512751452486579"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.1872889723970964"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.38808199976698665"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.23887264864252775"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.6471776816120901"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.9394261601111066"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.2630961256775648"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.38852167783029923"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.40318565009201457"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.19267282056245058"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.18736097454270959"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.9015620254405794"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.33251476181714507"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.4118424167663576"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.29088311303889125"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.3094988618154366"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.37799266192561254"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.3996987107183976"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.8790238506883514"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.2830393245838477"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.4959102572373737"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.3831153638827102"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.4495935798502567"}, {"Actual_Default": "1", "Predicted_Default": "0", "Default_Probability": "0.4489959137093055"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.9488378153482778"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.30438549516731495"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.35355772549489467"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.41440102730009626"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.31728418636147127"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.18867169811386988"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.30982389872340593"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.9226572686225468"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.5818178992952234"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.5948331302945763"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.38641225957038755"}, {"Actual_Default": "0", "Predicted_Default": "1", "Default_Probability": "0.6480639666074026"}, {"Actual_Default": "1", "Predicted_Default": "1", "Default_Probability": "0.6174684887266523"}, {"Actual_Default": "0", "Predicted_Default": "0", "Default_Probability": "0.20804897499933328"}], "confusion": {"tn": 3840, "fp": 833, "fn": 570, "tp": 757}, "eda": [{"Default_Status": "0", "Customer_Count": "23364", "Percentage": "77.88"}, {"Default_Status": "1", "Customer_Count": "6636", "Percentage": "22.12"}]};
+const $=id=>document.getElementById(id);
+const n=v=>Number(v||0);
+const pct=v=>(n(v)*100).toFixed(2)+'%';
+const money=v=>new Intl.NumberFormat('en-IN').format(Math.round(v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+const colors={Low:'#39c995',Medium:'#f4b65f',High:'#ff7185'};
+function start(w=600,h=250){
+return `<svg viewBox="0 0 ${w} ${h}">`;
+}
+function label(x,y,t,anchor='middle'){
+return `<text x="${x}" y="${y}" fill="#91a1b8" font-size="10" text-anchor="${anchor}">${esc(t)}</text>`;
+}
+function bars(items,valueKey,labelKey,color,formatter=v=>money(v)){
+if(!items.length)return 'No data';
+let s=start(),max=Math.max(1,...items.map(x=>Math.abs(n(x[valueKey]))));
+const top=10,row=225/items.length;
+items.forEach((d,i)=>{
+let y=top+i*row+row*.2;
+let width=Math.abs(n(d[valueKey]))/max*340;
+s+=label(135,y+row*.4,d[labelKey],'end');
+s+=`<rect x="145" y="${y}" width="${Math.max(2,width)}" height="${row*.48}" rx="4" fill="${typeof color==='function'?color(d):color}"/>`;
+s+=label(Math.min(590,152+width),y+row*.4,formatter(n(d[valueKey])),'start');
+});
+return s+'</svg>';
+}
+function init(){
+const m=D.metrics,c=D.confusion;
+$('accuracy').textContent=pct(m.accuracy);
+$('auc').textContent=n(m.roc_auc).toFixed(3);
+$('recall').textContent=pct(m.recall);
+$('precision').textContent=pct(m.precision);
+$('status').textContent=D.validation.pipeline_status;
+
+$('matrix').innerHTML=[
+['True Negative',c.tn,'#173d36'],
+['False Positive',c.fp,'#422b32'],
+['False Negative',c.fn,'#422b32'],
+['True Positive',c.tp,'#173d36']
+].map(x=>`<div class="cell" style="background:${x[2]}">
+<strong>${money(x[1])}</strong><span>${x[0]}</span></div>`).join('');
+
+$('riskChart').innerHTML=bars(
+D.risk_summary,'Customer_Count','Risk_Category',
+d=>colors[d.Risk_Category],v=>money(v)
+);
+$('scoreChart').innerHTML=bars(
+D.score_distribution,'count','range','#61a5fa',v=>money(v)
+);
+$('probChart').innerHTML=bars(
+D.probability_distribution,'count','range','#b18aff',v=>money(v)
+);
+$('coefficientChart').innerHTML=bars(
+D.coefficients.slice().sort((a,b)=>Math.abs(n(b.Absolute_Coefficient))-Math.abs(n(a.Absolute_Coefficient))).slice(0,10),
+'Absolute_Coefficient','Feature',
+d=>n(d.Coefficient)>=0?'#39c995':'#ff7185',
+v=>v.toFixed(2)
+);
+$('contributionChart').innerHTML=bars(
+D.feature_contributions,'average_absolute_points','feature','#f4b65f',
+v=>v.toFixed(2)
+);
+
+$('riskTable').innerHTML=D.risk_performance.map(d=>`<tr>
+<td>${esc(d.Risk_Category)}</td><td>${money(d.Customer_Count)}</td>
+<td>${n(d.Average_Credit_Score).toFixed(1)}</td>
+<td>${money(d.Actual_Defaults)}</td>
+<td>${n(d.Actual_Default_Rate).toFixed(2)}%</td>
+<td>${n(d.Predicted_Default_Rate).toFixed(2)}%</td></tr>`).join('');
+
+$('edaTable').innerHTML=D.eda.map(d=>`<tr>
+<td>${esc(d.Default_Status)==='1'?'Default':'Non-default'}</td>
+<td>${money(d.Customer_Count)}</td><td>${n(d.Percentage).toFixed(2)}%</td></tr>`).join('');
+
+function renderCustomers(){
+const filter=$('riskFilter').value;
+const rows=D.scorecard.filter(d=>filter==='all'||d.Risk_Category===filter);
+$('customerTable').innerHTML=rows.map(d=>`<tr>
+<td>${esc(d.Customer_Reference)}</td>
+<td>${money(d.Credit_Risk_Score)}</td>
+<td style="color:${colors[d.Risk_Category]}">${esc(d.Risk_Category)}</td>
+<td>${pct(d.Default_Probability)}</td>
+<td>${n(d.Predicted_Default)===1?'Default':'Non-default'}</td>
+<td>${esc(d.Top_Risk_Factors)}</td></tr>`).join('');
+}
+$('riskFilter').addEventListener('change',renderCustomers);
+renderCustomers();
+}
+init();
+</script>
+</body>
+</html>

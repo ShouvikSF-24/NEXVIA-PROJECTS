@@ -1,0 +1,4 @@
+Risk_Category,Customer_Count,Average_Score,Average_Default_Risk,Customer_Percentage
+Low,43,693.44,13.39,0.72
+Medium,2560,650.6,27.01,42.67
+High,3397,579.99,56.49,56.62

@@ -1,0 +1,15 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.backup
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Duplicate source dataset copies
+/data/raw/credit_default/credit_dataset.zip
+/data/raw/default+of+credit+card+clients/default of credit card clients.xls

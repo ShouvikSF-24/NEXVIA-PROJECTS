@@ -1,0 +1,10 @@
+﻿account_type,account_code,account_name,amount
+Revenue,4000,Service Revenue,15722025.61
+Revenue,4100,Consulting Revenue,4798169.45
+Expense,5000,Employee Salaries,15204439.07
+Expense,5100,Marketing Expense,1342595.95
+Expense,5200,Technology Expense,1655302.72
+Expense,5300,Office and Administration,1015377.92
+Expense,5400,Operations Expense,1511305.25
+Expense,5500,Depreciation Expense,180000.00
+Expense,5600,Interest Expense,144000.00

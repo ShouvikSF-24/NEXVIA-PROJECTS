@@ -1,0 +1,4 @@
+Risk_Category,Customer_Count,Actual_Defaults,Predicted_Defaults,Average_Predicted_Risk,Average_Credit_Score,Actual_Default_Rate,Predicted_Default_Rate,Customer_Percentage
+Low,43,3,0,13.39,693.44,6.98,0.0,0.72
+Medium,2560,232,0,27.01,650.6,9.06,0.0,42.67
+High,3397,1092,1590,56.49,579.99,32.15,46.81,56.62

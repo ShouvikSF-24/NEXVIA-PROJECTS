@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinCore | Financial Analytics</title>
+<style>
+:root {
+  --bg:#0b1120; --panel:#141e30; --panel2:#19263a;
+  --border:#29374d; --text:#edf3fc; --muted:#91a1b8;
+  --blue:#61a5fa; --cyan:#42d6cf; --green:#39c995;
+  --red:#ff7185; --orange:#f4b65f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Segoe UI,Arial,sans-serif}
+header{padding:26px 4%;border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:750;letter-spacing:.4px}
+.brand span{color:var(--cyan)}
+.sub{color:var(--muted);font-size:12px;margin-top:5px}
+.header-right{color:var(--muted);font-size:12px;text-align:right}
+main{max-width:1500px;margin:auto;padding:25px 4% 45px}
+.section-head{display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+h2{font-size:16px;margin:0}
+h3{font-size:14px;margin:0 0 18px}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--border);
+padding:10px 13px;border-radius:8px;min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:13px;padding:19px;min-width:0}
+.kpi-label{color:var(--muted);font-size:12px}
+.kpi-value{font-size:clamp(20px,2.4vw,29px);font-weight:750;margin:12px 0 7px;
+letter-spacing:-.5px;overflow-wrap:anywhere}
+.kpi-note{font-size:11px;color:var(--muted)}
+.negative{color:var(--red)} .positive{color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.chart{width:100%;height:285px;overflow:hidden}
+.chart svg{width:100%;height:100%;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);
+font-size:11px;margin-top:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{text-align:left;color:var(--muted);font-weight:600;padding:12px 10px;
+border-bottom:1px solid var(--border)}
+td{padding:12px 10px;border-bottom:1px solid #233148}
+tr:last-child td{border-bottom:0}
+.status{padding:5px 8px;border-radius:20px;font-size:10px;
+background:#422b32;color:#ff9aaa}
+.status.under{background:#173d36;color:#6ee0b5}
+.footer{color:var(--muted);font-size:11px;text-align:center;padding:28px 0 0}
+.note{color:var(--muted);font-size:11px;margin-top:12px;line-height:1.6}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}header{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="brand">Fin<span>Core</span> <span style="color:#edf3fc">/ Financial Analytics</span></div>
+  <div class="sub">FINANCIAL PERFORMANCE · BUDGET CONTROL · ACCOUNTING INSIGHTS</div>
+ </div>
+ <div class="header-right">DA-04 FINANCIAL ANALYTICS<br>Reporting period: April 2025 – March 2026</div>
+</header>
+<main>
+ <div class="section-head">
+  <div><h2>Financial performance overview</h2>
+  <div class="sub">Executive view of organizational financial health</div></div>
+  <select id="departmentFilter" aria-label="Filter department">
+   <option value="all">All departments</option>
+  </select>
+ </div>
+
+ <section class="grid">
+  <div class="card"><div class="kpi-label">TOTAL REVENUE</div>
+   <div class="kpi-value" id="revenue">—</div><div class="kpi-note">Reported revenue</div></div>
+  <div class="card"><div class="kpi-label">TOTAL EXPENSES</div>
+   <div class="kpi-value" id="expenses">—</div><div class="kpi-note">Reported expenses</div></div>
+  <div class="card"><div class="kpi-label">NET PROFIT / LOSS</div>
+   <div class="kpi-value" id="profit">—</div><div class="kpi-note">Revenue less expenses</div></div>
+  <div class="card"><div class="kpi-label">NET PROFIT MARGIN</div>
+   <div class="kpi-value" id="margin">—</div><div class="kpi-note">Reported net margin</div></div>
+ </section>
+
+ <section class="two">
+  <div class="card"><h3>Profit and loss breakdown</h3>
+   <div class="chart" id="plChart"></div>
+   <div class="note">Account-level amounts from the PostgreSQL profit and loss view.</div>
+  </div>
+  <div class="card"><h3>Department budget variance</h3>
+   <div class="chart" id="departmentChart"></div>
+   <div class="legend"><span><i class="dot" style="background:#ff7185"></i>Over budget</span>
+   <span><i class="dot" style="background:#39c995"></i>Under budget</span></div>
+  </div>
+ </section>
+
+ <section class="two">
+  <div class="card"><h3>Monthly budget vs actual expenses</h3>
+   <div class="chart" id="monthlyChart"></div>
+   <div class="legend"><span><i class="dot" style="background:#61a5fa"></i>Budget</span>
+   <span><i class="dot" style="background:#f4b65f"></i>Actual</span></div>
+  </div>
+  <div class="card"><h3>Balance sheet composition</h3>
+   <div class="chart" id="balanceChart"></div>
+   <div class="note">Closing balances grouped by account type.</div>
+  </div>
+ </section>
+
+ <section class="card" style="margin-top:14px">
+  <h3>Department performance details</h3>
+  <div class="table-wrap"><table><thead><tr>
+   <th>Department</th><th>Budget</th><th>Actual</th><th>Variance</th>
+   <th>Variance %</th><th>Over-budget months</th><th>Status</th>
+  </tr></thead><tbody id="departmentTable"></tbody></table></div>
+ </section>
+
+ <section class="card" style="margin-top:14px">
+  <h3>Trial balance validation</h3>
+  <div class="table-wrap"><table><thead><tr>
+   <th>Account code</th><th>Account name</th><th>Type</th>
+   <th>Total debit</th><th>Total credit</th><th>Closing balance</th>
+  </tr></thead><tbody id="trialTable"></tbody></table></div>
+  <div class="note" id="trialNote"></div>
+ </section>
+
+ <div class="footer">FinCore · DA-04 Financial Analytics and Risk Reporting System · Data sourced from verified PostgreSQL reporting views</div>
+</main>
+
+<script>
+const DATA = {"pl": [{"account_type": "Revenue", "account_code": "4000", "account_name": "Service Revenue", "amount": "15722025.61"}, {"account_type": "Revenue", "account_code": "4100", "account_name": "Consulting Revenue", "amount": "4798169.45"}, {"account_type": "Expense", "account_code": "5000", "account_name": "Employee Salaries", "amount": "15204439.07"}, {"account_type": "Expense", "account_code": "5100", "account_name": "Marketing Expense", "amount": "1342595.95"}, {"account_type": "Expense", "account_code": "5200", "account_name": "Technology Expense", "amount": "1655302.72"}, {"account_type": "Expense", "account_code": "5300", "account_name": "Office and Administration", "amount": "1015377.92"}, {"account_type": "Expense", "account_code": "5400", "account_name": "Operations Expense", "amount": "1511305.25"}, {"account_type": "Expense", "account_code": "5500", "account_name": "Depreciation Expense", "amount": "180000.00"}, {"account_type": "Expense", "account_code": "5600", "account_name": "Interest Expense", "amount": "144000.00"}], "summary": [{"total_revenue": "20520195.06", "total_expenses": "21053020.91", "net_profit_loss": "-532825.85", "net_profit_margin_pct": "-2.60"}], "balance": [{"account_code": "1000", "account_name": "Cash and Bank", "account_type": "Asset", "balance_amount": "5547174.15"}, {"account_code": "1100", "account_name": "Accounts Receivable", "account_type": "Asset", "balance_amount": "0"}, {"account_code": "1200", "account_name": "Office Equipment", "account_type": "Asset", "balance_amount": "600000.00"}, {"account_code": "1250", "account_name": "Accumulated Depreciation", "account_type": "Contra Asset", "balance_amount": "-180000.00"}, {"account_code": "2000", "account_name": "Accounts Payable", "account_type": "Liability", "balance_amount": "0"}, {"account_code": "2100", "account_name": "Bank Loan", "account_type": "Liability", "balance_amount": "1500000.00"}, {"account_code": "3000", "account_name": "Share Capital", "account_type": "Equity", "balance_amount": "5000000.00"}, {"account_code": "3100", "account_name": "Retained Earnings", "account_type": "Equity", "balance_amount": "-532825.85"}], "budget": [{"budget_month": "2025-04-01", "department_id": "1", "department_name": "Technology", "budget_amount": "533279.73", "actual_expense": "571722.43", "variance_amount": "38442.70", "variance_pct": "7.21", "budget_status": "Over Budget"}, {"budget_month": "2025-04-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "368184.44", "actual_expense": "395945.54", "variance_amount": "27761.10", "variance_pct": "7.54", "budget_status": "Over Budget"}, {"budget_month": "2025-04-01", "department_id": "3", "department_name": "Operations", "budget_amount": "400459.42", "actual_expense": "393491.38", "variance_amount": "-6968.04", "variance_pct": "-1.74", "budget_status": "Under Budget"}, {"budget_month": "2025-04-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "181063.26", "actual_expense": "150790.46", "variance_amount": "-30272.80", "variance_pct": "-16.72", "budget_status": "Under Budget"}, {"budget_month": "2025-04-01", "department_id": "5", "department_name": "Finance", "budget_amount": "225668.67", "actual_expense": "258753.78", "variance_amount": "33085.11", "variance_pct": "14.66", "budget_status": "Over Budget"}, {"budget_month": "2025-05-01", "department_id": "1", "department_name": "Technology", "budget_amount": "526603.71", "actual_expense": "610200.34", "variance_amount": "83596.63", "variance_pct": "15.87", "budget_status": "Over Budget"}, {"budget_month": "2025-05-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "389149.56", "actual_expense": "391236.61", "variance_amount": "2087.05", "variance_pct": "0.54", "budget_status": "Over Budget"}, {"budget_month": "2025-05-01", "department_id": "3", "department_name": "Operations", "budget_amount": "374694.41", "actual_expense": "419501.36", "variance_amount": "44806.95", "variance_pct": "11.96", "budget_status": "Over Budget"}, {"budget_month": "2025-05-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "192520.46", "actual_expense": "143717.02", "variance_amount": "-48803.44", "variance_pct": "-25.35", "budget_status": "Under Budget"}, {"budget_month": "2025-05-01", "department_id": "5", "department_name": "Finance", "budget_amount": "212896.30", "actual_expense": "244551.59", "variance_amount": "31655.29", "variance_pct": "14.87", "budget_status": "Over Budget"}, {"budget_month": "2025-06-01", "department_id": "1", "department_name": "Technology", "budget_amount": "557397.07", "actual_expense": "617011.50", "variance_amount": "59614.43", "variance_pct": "10.70", "budget_status": "Over Budget"}, {"budget_month": "2025-06-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "379000.12", "actual_expense": "373652.59", "variance_amount": "-5347.53", "variance_pct": "-1.41", "budget_status": "Under Budget"}, {"budget_month": "2025-06-01", "department_id": "3", "department_name": "Operations", "budget_amount": "394505.91", "actual_expense": "442207.51", "variance_amount": "47701.60", "variance_pct": "12.09", "budget_status": "Over Budget"}, {"budget_month": "2025-06-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "187094.30", "actual_expense": "135135.90", "variance_amount": "-51958.40", "variance_pct": "-27.77", "budget_status": "Under Budget"}, {"budget_month": "2025-06-01", "department_id": "5", "department_name": "Finance", "budget_amount": "208551.83", "actual_expense": "244853.63", "variance_amount": "36301.80", "variance_pct": "17.41", "budget_status": "Over Budget"}, {"budget_month": "2025-07-01", "department_id": "1", "department_name": "Technology", "budget_amount": "529197.45", "actual_expense": "594363.62", "variance_amount": "65166.17", "variance_pct": "12.31", "budget_status": "Over Budget"}, {"budget_month": "2025-07-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "372611.64", "actual_expense": "354498.28", "variance_amount": "-18113.36", "variance_pct": "-4.86", "budget_status": "Under Budget"}, {"budget_month": "2025-07-01", "department_id": "3", "department_name": "Operations", "budget_amount": "371595.73", "actual_expense": "423802.25", "variance_amount": "52206.52", "variance_pct": "14.05", "budget_status": "Over Budget"}, {"budget_month": "2025-07-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "200909.41", "actual_expense": "138212.08", "variance_amount": "-62697.33", "variance_pct": "-31.21", "budget_status": "Under Budget"}, {"budget_month": "2025-07-01", "department_id": "5", "department_name": "Finance", "budget_amount": "223965.19", "actual_expense": "254078.76", "variance_amount": "30113.57", "variance_pct": "13.45", "budget_status": "Over Budget"}, {"budget_month": "2025-08-01", "department_id": "1", "department_name": "Technology", "budget_amount": "503480.84", "actual_expense": "600682.86", "variance_amount": "97202.02", "variance_pct": "19.31", "budget_status": "Over Budget"}, {"budget_month": "2025-08-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "378149.14", "actual_expense": "329165.20", "variance_amount": "-48983.94", "variance_pct": "-12.95", "budget_status": "Under Budget"}, {"budget_month": "2025-08-01", "department_id": "3", "department_name": "Operations", "budget_amount": "376004.79", "actual_expense": "428271.41", "variance_amount": "52266.62", "variance_pct": "13.90", "budget_status": "Over Budget"}, {"budget_month": "2025-08-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "197104.33", "actual_expense": "136747.84", "variance_amount": "-60356.49", "variance_pct": "-30.62", "budget_status": "Under Budget"}, {"budget_month": "2025-08-01", "department_id": "5", "department_name": "Finance", "budget_amount": "207177.68", "actual_expense": "264696.51", "variance_amount": "57518.83", "variance_pct": "27.76", "budget_status": "Over Budget"}, {"budget_month": "2025-09-01", "department_id": "1", "department_name": "Technology", "budget_amount": "538576.97", "actual_expense": "608064.47", "variance_amount": "69487.50", "variance_pct": "12.90", "budget_status": "Over Budget"}, {"budget_month": "2025-09-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "386468.44", "actual_expense": "363760.44", "variance_amount": "-22708.00", "variance_pct": "-5.88", "budget_status": "Under Budget"}, {"budget_month": "2025-09-01", "department_id": "3", "department_name": "Operations", "budget_amount": "409470.43", "actual_expense": "407078.49", "variance_amount": "-2391.94", "variance_pct": "-0.58", "budget_status": "Under Budget"}, {"budget_month": "2025-09-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "183161.20", "actual_expense": "145629.17", "variance_amount": "-37532.03", "variance_pct": "-20.49", "budget_status": "Under Budget"}, {"budget_month": "2025-09-01", "department_id": "5", "department_name": "Finance", "budget_amount": "224507.12", "actual_expense": "262324.02", "variance_amount": "37816.90", "variance_pct": "16.84", "budget_status": "Over Budget"}, {"budget_month": "2025-10-01", "department_id": "1", "department_name": "Technology", "budget_amount": "509562.47", "actual_expense": "524417.44", "variance_amount": "14854.97", "variance_pct": "2.92", "budget_status": "Over Budget"}, {"budget_month": "2025-10-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "353299.54", "actual_expense": "349477.28", "variance_amount": "-3822.26", "variance_pct": "-1.08", "budget_status": "Under Budget"}, {"budget_month": "2025-10-01", "department_id": "3", "department_name": "Operations", "budget_amount": "398631.02", "actual_expense": "385706.92", "variance_amount": "-12924.10", "variance_pct": "-3.24", "budget_status": "Under Budget"}, {"budget_month": "2025-10-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "189661.78", "actual_expense": "141263.28", "variance_amount": "-48398.50", "variance_pct": "-25.52", "budget_status": "Under Budget"}, {"budget_month": "2025-10-01", "department_id": "5", "department_name": "Finance", "budget_amount": "222153.26", "actual_expense": "256665.03", "variance_amount": "34511.77", "variance_pct": "15.54", "budget_status": "Over Budget"}, {"budget_month": "2025-11-01", "department_id": "1", "department_name": "Technology", "budget_amount": "548637.80", "actual_expense": "564912.30", "variance_amount": "16274.50", "variance_pct": "2.97", "budget_status": "Over Budget"}, {"budget_month": "2025-11-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "366754.38", "actual_expense": "341519.26", "variance_amount": "-25235.12", "variance_pct": "-6.88", "budget_status": "Under Budget"}, {"budget_month": "2025-11-01", "department_id": "3", "department_name": "Operations", "budget_amount": "418812.00", "actual_expense": "423019.75", "variance_amount": "4207.75", "variance_pct": "1.00", "budget_status": "Over Budget"}, {"budget_month": "2025-11-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "187685.67", "actual_expense": "148075.54", "variance_amount": "-39610.13", "variance_pct": "-21.10", "budget_status": "Under Budget"}, {"budget_month": "2025-11-01", "department_id": "5", "department_name": "Finance", "budget_amount": "213561.06", "actual_expense": "251899.74", "variance_amount": "38338.68", "variance_pct": "17.95", "budget_status": "Over Budget"}, {"budget_month": "2025-12-01", "department_id": "1", "department_name": "Technology", "budget_amount": "511303.24", "actual_expense": "554821.54", "variance_amount": "43518.30", "variance_pct": "8.51", "budget_status": "Over Budget"}, {"budget_month": "2025-12-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "396523.70", "actual_expense": "385009.39", "variance_amount": "-11514.31", "variance_pct": "-2.90", "budget_status": "Under Budget"}, {"budget_month": "2025-12-01", "department_id": "3", "department_name": "Operations", "budget_amount": "378845.62", "actual_expense": "379926.34", "variance_amount": "1080.72", "variance_pct": "0.29", "budget_status": "Over Budget"}, {"budget_month": "2025-12-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "181609.29", "actual_expense": "140801.16", "variance_amount": "-40808.13", "variance_pct": "-22.47", "budget_status": "Under Budget"}, {"budget_month": "2025-12-01", "department_id": "5", "department_name": "Finance", "budget_amount": "211378.15", "actual_expense": "237289.33", "variance_amount": "25911.18", "variance_pct": "12.26", "budget_status": "Over Budget"}, {"budget_month": "2026-01-01", "department_id": "1", "department_name": "Technology", "budget_amount": "561084.59", "actual_expense": "575244.56", "variance_amount": "14159.97", "variance_pct": "2.52", "budget_status": "Over Budget"}, {"budget_month": "2026-01-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "394389.68", "actual_expense": "359431.41", "variance_amount": "-34958.27", "variance_pct": "-8.86", "budget_status": "Under Budget"}, {"budget_month": "2026-01-01", "department_id": "3", "department_name": "Operations", "budget_amount": "408454.43", "actual_expense": "398111.70", "variance_amount": "-10342.73", "variance_pct": "-2.53", "budget_status": "Under Budget"}, {"budget_month": "2026-01-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "202502.57", "actual_expense": "147483.02", "variance_amount": "-55019.55", "variance_pct": "-27.17", "budget_status": "Under Budget"}, {"budget_month": "2026-01-01", "department_id": "5", "department_name": "Finance", "budget_amount": "223891.09", "actual_expense": "284494.41", "variance_amount": "60603.32", "variance_pct": "27.07", "budget_status": "Over Budget"}, {"budget_month": "2026-02-01", "department_id": "1", "department_name": "Technology", "budget_amount": "529074.83", "actual_expense": "568187.65", "variance_amount": "39112.82", "variance_pct": "7.39", "budget_status": "Over Budget"}, {"budget_month": "2026-02-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "366696.19", "actual_expense": "387739.00", "variance_amount": "21042.81", "variance_pct": "5.74", "budget_status": "Over Budget"}, {"budget_month": "2026-02-01", "department_id": "3", "department_name": "Operations", "budget_amount": "409641.03", "actual_expense": "408651.19", "variance_amount": "-989.84", "variance_pct": "-0.24", "budget_status": "Under Budget"}, {"budget_month": "2026-02-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "196843.03", "actual_expense": "148791.12", "variance_amount": "-48051.91", "variance_pct": "-24.41", "budget_status": "Under Budget"}, {"budget_month": "2026-02-01", "department_id": "5", "department_name": "Finance", "budget_amount": "209700.86", "actual_expense": "269368.47", "variance_amount": "59667.61", "variance_pct": "28.45", "budget_status": "Over Budget"}, {"budget_month": "2026-03-01", "department_id": "1", "department_name": "Technology", "budget_amount": "500385.95", "actual_expense": "586168.26", "variance_amount": "85782.31", "variance_pct": "17.14", "budget_status": "Over Budget"}, {"budget_month": "2026-03-01", "department_id": "2", "department_name": "Sales and Marketing", "budget_amount": "387420.58", "actual_expense": "328486.64", "variance_amount": "-58933.94", "variance_pct": "-15.21", "budget_status": "Under Budget"}, {"budget_month": "2026-03-01", "department_id": "3", "department_name": "Operations", "budget_amount": "383806.75", "actual_expense": "387339.60", "variance_amount": "3532.85", "variance_pct": "0.92", "budget_status": "Over Budget"}, {"budget_month": "2026-03-01", "department_id": "4", "department_name": "Human Resources", "budget_amount": "203639.28", "actual_expense": "139941.67", "variance_amount": "-63697.61", "variance_pct": "-31.28", "budget_status": "Under Budget"}, {"budget_month": "2026-03-01", "department_id": "5", "department_name": "Finance", "budget_amount": "206078.50", "actual_expense": "274630.87", "variance_amount": "68552.37", "variance_pct": "33.27", "budget_status": "Over Budget"}], "departments": [{"department_id": "3", "department_name": "Operations", "total_budget": "4724921.54", "total_actual": "4897107.90", "total_variance": "172186.36", "variance_pct": "3.64", "over_budget_months": "7", "under_budget_months": "5", "overall_status": "Over Budget"}, {"department_id": "1", "department_name": "Technology", "total_budget": "6348584.65", "total_actual": "6975796.97", "total_variance": "627212.32", "variance_pct": "9.88", "over_budget_months": "12", "under_budget_months": "0", "overall_status": "Over Budget"}, {"department_id": "2", "department_name": "Sales and Marketing", "total_budget": "4538647.41", "total_actual": "4359921.64", "total_variance": "-178725.77", "variance_pct": "-3.94", "over_budget_months": "3", "under_budget_months": "9", "overall_status": "Under Budget"}, {"department_id": "5", "department_name": "Finance", "total_budget": "2589529.71", "total_actual": "3103606.14", "total_variance": "514076.43", "variance_pct": "19.85", "over_budget_months": "12", "under_budget_months": "0", "overall_status": "Over Budget"}, {"department_id": "4", "department_name": "Human Resources", "total_budget": "2303794.58", "total_actual": "1716588.26", "total_variance": "-587206.32", "variance_pct": "-25.49", "over_budget_months": "0", "under_budget_months": "12", "overall_status": "Under Budget"}], "trial": [{"account_code": "5100", "account_name": "Marketing Expense", "account_type": "Expense", "total_debit": "1342595.95", "total_credit": "0.00", "closing_balance": "1342595.95"}, {"account_code": "4000", "account_name": "Service Revenue", "account_type": "Revenue", "total_debit": "0.00", "total_credit": "15722025.61", "closing_balance": "15722025.61"}, {"account_code": "3000", "account_name": "Share Capital", "account_type": "Equity", "total_debit": "0.00", "total_credit": "5000000.00", "closing_balance": "5000000.00"}, {"account_code": "3100", "account_name": "Retained Earnings", "account_type": "Equity", "total_debit": "0", "total_credit": "0", "closing_balance": "0"}, {"account_code": "2000", "account_name": "Accounts Payable", "account_type": "Liability", "total_debit": "0", "total_credit": "0", "closing_balance": "0"}, {"account_code": "2100", "account_name": "Bank Loan", "account_type": "Liability", "total_debit": "0.00", "total_credit": "1500000.00", "closing_balance": "1500000.00"}, {"account_code": "1250", "account_name": "Accumulated Depreciation", "account_type": "Contra Asset", "total_debit": "0.00", "total_credit": "180000.00", "closing_balance": "180000.00"}, {"account_code": "4100", "account_name": "Consulting Revenue", "account_type": "Revenue", "total_debit": "0.00", "total_credit": "4798169.45", "closing_balance": "4798169.45"}, {"account_code": "1100", "account_name": "Accounts Receivable", "account_type": "Asset", "total_debit": "0", "total_credit": "0", "closing_balance": "0"}, {"account_code": "1000", "account_name": "Cash and Bank", "account_type": "Asset", "total_debit": "27020195.06", "total_credit": "21473020.91", "closing_balance": "5547174.15"}, {"account_code": "5600", "account_name": "Interest Expense", "account_type": "Expense", "total_debit": "144000.00", "total_credit": "0.00", "closing_balance": "144000.00"}, {"account_code": "5300", "account_name": "Office and Administration", "account_type": "Expense", "total_debit": "1015377.92", "total_credit": "0.00", "closing_balance": "1015377.92"}, {"account_code": "5500", "account_name": "Depreciation Expense", "account_type": "Expense", "total_debit": "180000.00", "total_credit": "0.00", "closing_balance": "180000.00"}, {"account_code": "5000", "account_name": "Employee Salaries", "account_type": "Expense", "total_debit": "15204439.07", "total_credit": "0.00", "closing_balance": "15204439.07"}, {"account_code": "5200", "account_name": "Technology Expense", "account_type": "Expense", "total_debit": "1655302.72", "total_credit": "0.00", "closing_balance": "1655302.72"}, {"account_code": "1200", "account_name": "Office Equipment", "account_type": "Asset", "total_debit": "600000.00", "total_credit": "0.00", "closing_balance": "600000.00"}, {"account_code": "5400", "account_name": "Operations Expense", "account_type": "Expense", "total_debit": "1511305.25", "total_credit": "0.00", "closing_balance": "1511305.25"}]};
+
+const num = v => Number(v || 0);
+const money = v => new Intl.NumberFormat('en-IN',{
+  style:'currency',currency:'INR',maximumFractionDigits:0
+}).format(v);
+const shortMoney = v => {
+  const a=Math.abs(v);
+  if(a>=10000000)return '₹'+(v/10000000).toFixed(2)+' Cr';
+  if(a>=100000)return '₹'+(v/100000).toFixed(2)+' L';
+  if(a>=1000)return '₹'+(v/1000).toFixed(1)+' K';
+  return money(v);
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+const NS='http://www.w3.org/2000/svg';
+function svgStart(w=600,h=260){
+ return `<svg viewBox="0 0 ${w} ${h}" role="img">`;
+}
+function text(x,y,t,anchor='middle'){
+ return `<text x="${x}" y="${y}" fill="#91a1b8" font-size="11" text-anchor="${anchor}">${esc(t)}</text>`;
+}
+function drawBars(items, valueKey, labelKey, colorFn, formatter=shortMoney){
+ const w=600,h=260,left=145,right=35,top=12,bottom=30;
+ if(!items.length)return '<div class="note">No data available.</div>';
+ const max=Math.max(1,...items.map(d=>Math.abs(num(d[valueKey]))));
+ const row=(h-top-bottom)/items.length;
+ let s=svgStart(w,h);
+ items.forEach((d,i)=>{
+  const y=top+i*row+row*.2;
+  const value=num(d[valueKey]), width=Math.abs(value)/max*(w-left-right);
+  const color=colorFn(d,value);
+  s+=text(left-10,y+row*.42,d[labelKey],'end');
+  s+=`<rect x="${left}" y="${y}" width="${Math.max(1,width)}" height="${row*.48}" rx="4" fill="${color}"/>`;
+  s+=text(Math.min(w-5,left+width+7),y+row*.42,formatter(value),'start');
+ });
+ return s+'</svg>';
+}
+function renderPL(){
+ const rows=DATA.pl;
+ document.getElementById('plChart').innerHTML=drawBars(
+  rows,'amount','account_name',
+  d=>String(d.account_type).toLowerCase().includes('revenue')?'#39c995':'#61a5fa'
+ );
+}
+function renderDepartments(){
+ const filter=document.getElementById('departmentFilter').value;
+ const rows=DATA.departments.filter(d=>filter==='all'||d.department_name===filter);
+ document.getElementById('departmentChart').innerHTML=drawBars(
+  rows,'variance_pct','department_name',
+  (d,v)=>v>0?'#ff7185':'#39c995',
+  v=>(v>0?'+':'')+v.toFixed(2)+'%'
+ );
+ const body=document.getElementById('departmentTable');
+ body.innerHTML=rows.map(d=>`<tr>
+  <td>${esc(d.department_name)}</td><td>${money(num(d.total_budget))}</td>
+  <td>${money(num(d.total_actual))}</td>
+  <td class="${num(d.total_variance)>0?'negative':'positive'}">${money(num(d.total_variance))}</td>
+  <td>${num(d.variance_pct).toFixed(2)}%</td>
+  <td>${esc(d.over_budget_months)}</td>
+  <td><span class="status ${d.overall_status==='Under Budget'?'under':''}">${esc(d.overall_status)}</span></td>
+ </tr>`).join('');
+}
+function renderMonthly(){
+ const filter=document.getElementById('departmentFilter').value;
+ const rows=DATA.budget.filter(d=>filter==='all'||d.department_name===filter);
+ const grouped={};
+ rows.forEach(d=>{
+  const key=d.budget_month.slice(0,7);
+  if(!grouped[key])grouped[key]={budget:0,actual:0};
+  grouped[key].budget+=num(d.budget_amount);
+  grouped[key].actual+=num(d.actual_expense);
+ });
+ const entries=Object.entries(grouped).sort((a,b)=>a[0].localeCompare(b[0]));
+ const w=600,h=260,left=48,right=15,top=15,bottom=45;
+ const max=Math.max(1,...entries.flatMap(x=>[x[1].budget,x[1].actual]));
+ const groupW=(w-left-right)/Math.max(1,entries.length);
+ let s=svgStart(w,h);
+ entries.forEach(([month,d],i)=>{
+  const x=left+i*groupW+groupW*.16,bw=Math.max(5,groupW*.27);
+  const bh=d.budget/max*(h-top-bottom),ah=d.actual/max*(h-top-bottom);
+  s+=`<rect x="${x}" y="${h-bottom-bh}" width="${bw}" height="${bh}" rx="2" fill="#61a5fa"/>`;
+  s+=`<rect x="${x+bw+3}" y="${h-bottom-ah}" width="${bw}" height="${ah}" rx="2" fill="#f4b65f"/>`;
+  s+=text(x+bw, h-17,month.slice(5));
+ });
+ document.getElementById('monthlyChart').innerHTML=s+'</svg>';
+}
+function renderBalance(){
+ const grouped={};
+ DATA.balance.forEach(d=>{
+  const key=d.account_type||'Other';
+  grouped[key]=(grouped[key]||0)+num(d.balance_amount);
+ });
+ const rows=Object.entries(grouped).map(([name,value])=>({name,value}));
+ const colors=['#61a5fa','#39c995','#f4b65f','#b18aff'];
+ const total=rows.reduce((a,b)=>a+Math.abs(b.value),0)||1;
+ let s=svgStart(600,260),x=30,y=40;
+ rows.forEach((d,i)=>{
+  const width=Math.abs(d.value)/total*530;
+  s+=`<rect x="${x}" y="45" width="${width}" height="32" fill="${colors[i%colors.length]}"/>`;
+  x+=width;
+ });
+ rows.forEach((d,i)=>{
+  s+=`<circle cx="45" cy="${115+i*32}" r="5" fill="${colors[i%colors.length]}"/>`;
+  s+=text(60,119+i*32,d.name,'start');
+  s+=text(565,119+i*32,money(d.value),'end');
+ });
+ document.getElementById('balanceChart').innerHTML=s+'</svg>';
+}
+function renderTrial(){
+ const rows=DATA.trial;
+ document.getElementById('trialTable').innerHTML=rows.map(d=>`<tr>
+  <td>${esc(d.account_code)}</td><td>${esc(d.account_name)}</td>
+  <td>${esc(d.account_type)}</td><td>${money(num(d.total_debit))}</td>
+  <td>${money(num(d.total_credit))}</td><td>${money(num(d.closing_balance))}</td>
+ </tr>`).join('');
+ const debit=rows.reduce((s,d)=>s+num(d.total_debit),0);
+ const credit=rows.reduce((s,d)=>s+num(d.total_credit),0);
+ document.getElementById('trialNote').textContent=
+  `Displayed view totals — Debit: ${money(debit)} | Credit: ${money(credit)} | Difference: ${money(debit-credit)}.`;
+}
+function init(){
+ const summary=DATA.summary[0];
+ document.getElementById('revenue').textContent=shortMoney(num(summary.total_revenue));
+ document.getElementById('expenses').textContent=shortMoney(num(summary.total_expenses));
+ const p=document.getElementById('profit');
+ p.textContent=shortMoney(num(summary.net_profit_loss));
+ p.className='kpi-value '+(num(summary.net_profit_loss)<0?'negative':'positive');
+ const m=document.getElementById('margin');
+ m.textContent=num(summary.net_profit_margin_pct).toFixed(2)+'%';
+ m.className='kpi-value '+(num(summary.net_profit_margin_pct)<0?'negative':'positive');
+
+ const select=document.getElementById('departmentFilter');
+ [...new Set(DATA.departments.map(d=>d.department_name))].sort().forEach(name=>{
+  const option=document.createElement('option');
+  option.value=name;option.textContent=name;select.appendChild(option);
+ });
+ select.addEventListener('change',()=>{renderDepartments();renderMonthly();});
+ renderPL();renderDepartments();renderMonthly();renderBalance();renderTrial();
+}
+init();
+</script>
+</body>
+</html>
