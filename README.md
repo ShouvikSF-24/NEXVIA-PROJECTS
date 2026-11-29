@@ -1,149 +1,121 @@
+# Nexvia Data Analytics Projects
+
+A portfolio of two end-to-end Data Analytics projects developed as part of the Nexvia project program.
+
+This repository contains two independent projects, maintained in separate Git branches.
+
+## Repository Navigation
+
+| Project | Branch | Description |
+|---|---|---|
+| DA-03 | `DA-03` | Retail and Supply Chain Control Tower — SupplyPulse |
+| DA-04 | `DA-04` | Financial Analytics and Risk Reporting System |
+
+**Project branches:**
+- [DA-03 – SupplyPulse](https://github.com/ShouvikSF-24/NEXVIA-PROJECTS/tree/DA-03)
+- [DA-04 – Financial Analytics](https://github.com/ShouvikSF-24/NEXVIA-PROJECTS/tree/DA-04)
+
+---
+
+# DA-03: SupplyPulse
+### Retail and Supply Chain Control Tower
+
+SupplyPulse is a centralized analytics solution designed to monitor retail sales, inventory health, supplier performance, demand forecasts, and operational anomalies.
+
+### Key Features
+
+- Python-based data extraction and transformation.
+- PostgreSQL staging, core, and analytics layers.
+- SQL analytics views for sales, inventory, customers, and suppliers.
+- Business KPI reporting and monthly sales analysis.
+- Prophet-based demand forecasting and benchmark evaluation.
+- Inventory replenishment and stock-risk analysis.
+- Supplier delivery and performance analysis.
+- Demand and supplier anomaly detection.
+- Slack and email alert integration.
+- Streamlit and Apache Superset dashboards.
+- Apache Airflow workflow orchestration.
+
+### Technology Stack
+
+Python, Pandas, NumPy, PostgreSQL, Prophet, Apache Airflow, Streamlit, Apache Superset, Docker, Docker Compose, and Pytest.
+
+### Architecture Overview
+
+Data Sources → Python ETL → PostgreSQL → SQL Analytics → Forecasting and Anomaly Detection → Airflow Orchestration → Dashboards and Alerts.
+
+### Verified Testing Evidence
+
+- 44 automated tests passed.
+- Two Airflow workflows registered.
+- Successful monthly forecasting DAG execution.
+- Successful hourly monitoring DAG executions.
+- Docker Airflow and PostgreSQL services verified.
+- Streamlit and Superset dashboard screenshots included.
+
+### Project Documentation
+
+Refer to the `README.md`, `docs/`, `sql/`, `airflow/`, `src/`, and `reports/evidence/` directories in the DA-03 branch.
+
+[View DA-03 Source Code and Documentation](https://github.com/ShouvikSF-24/NEXVIA-PROJECTS/tree/DA-03)
+
+---
+
 # DA-04: Financial Analytics and Risk Reporting System
 
-**Organization:** FinCore Technologies Pvt. Ltd.  
-**Project Domain:** Data Analytics and Financial Risk Management  
-**Financial Year:** April 2025 – March 2026  
-**Currency:** Indian Rupee (INR)  
-**Status:** Development in Progress
+An end-to-end financial analytics and credit risk reporting solution developed to analyze organizational financial performance, budget variances, and customer credit risk.
 
-## 1. Project Overview
+**Organization:** FinCore Technologies Pvt. Ltd.
+**Financial Year:** April 2025 – March 2026
+**Currency:** Indian Rupee (INR)
 
-The Financial Analytics and Risk Reporting System is an end-to-end data analytics project designed to analyze organizational financial performance, monitor budget variances, and evaluate customer credit risk.
+### Key Features
 
-The system combines Python-based data processing and machine learning, PostgreSQL financial reporting, Excel-based financial analysis, and Power BI dashboards.
+- Synthetic financial dataset generation.
+- PostgreSQL financial database with dedicated finance, reporting, and risk schemas.
+- Profit and Loss and Balance Sheet reporting.
+- Trial balance and budget-versus-actual analysis.
+- Department-level financial variance reporting.
+- Excel financial analytics with Power Pivot data modeling.
+- Credit risk analysis using the UCI Default of Credit Card Clients dataset.
+- Weight of Evidence (WoE) and Information Value (IV) analysis.
+- Logistic Regression credit risk modeling.
+- Customer credit scorecard generation and validation.
+- Interactive financial analytics and credit risk HTML dashboards.
 
-The project uses synthetic financial records for FinCore Technologies Pvt. Ltd. and the UCI Default of Credit Card Clients dataset for credit risk analysis.
+### Technology Stack
 
-## 2. Project Objectives
+Python, Pandas, NumPy, Scikit-learn, PostgreSQL 16, SQLAlchemy, Microsoft Excel, Power Pivot, HTML, CSS, JavaScript, Git, and GitHub.
 
-- Generate financial summaries, including Profit and Loss and Balance Sheet reports.
-- Compare budgeted and actual expenditure.
-- Identify departmental spending variances and financial trends.
-- Develop a Logistic Regression-based credit risk model.
-- Apply Weight of Evidence (WoE) and Information Value (IV) for feature analysis.
-- Generate customer credit scores and risk categories.
-- Present financial and risk insights through interactive reporting dashboards.
+### Architecture Overview
 
-## 3. Technology Stack
+Financial and Credit Data → Python Data Processing → PostgreSQL and Analytical Models → Financial Reporting and Credit Risk Scorecard → Excel Analytics and HTML Dashboards.
 
-| Component | Technology |
-|---|---|
-| Programming | Python |
-| Data Processing | Pandas, NumPy |
-| Machine Learning | Scikit-learn |
-| Visualization | Matplotlib, Seaborn |
-| Database | PostgreSQL 16 |
-| Database Connectivity | SQLAlchemy, Psycopg |
-| Financial Data Storage | CSV |
-| Excel Reporting | Microsoft Excel, Power Pivot |
-| Business Intelligence | Microsoft Power BI |
-| Development Environment | VS Code |
-| Version Control | Git, GitHub |
+### Financial Analytics
 
-## 4. Project Structure
+The financial database includes:
 
-```text
-DA04-Financial-Analytics/
-│
-├── data/
-│   ├── raw/
-│   │   ├── credit_default/
-│   │   └── financial/
-│   ├── processed/
-│   │   ├── credit_default/
-│   │   └── financial/
-│   └── outputs/
-│
-├── database/
-│   ├── schema/
-│   └── sql/
-│
-├── dashboards/
-│   ├── excel/
-│   └── power_bi/
-│
-├── docs/
-│
-├── models/
-│   └── credit_risk/
-│
-├── src/
-│   ├── data/
-│   ├── finance/
-│   ├── risk/
-│   └── reporting/
-│
-├── tests/
-│
-├── requirements.txt
-└── README.md
-```
+- 4 finance tables.
+- 400 financial records.
+- 6 reporting views.
+- Profit and Loss summaries.
+- Balance Sheet reporting.
+- Budget-versus-actual comparisons.
+- Department-level variance analysis.
 
-## 5. Financial Analytics Module
+The Excel financial analytics workbook includes four Power Pivot tables and three verified model relationships.
 
-The financial analytics module uses synthetic accounting records representing the company's financial transactions for FY 2025–26.
+### Credit Risk Analytics
 
-### Data Generated
+Dataset: UCI Default of Credit Card Clients.
 
-- 17 chart of accounts records
-- 5 department records
-- 159 journal entries
-- 318 journal lines
-- 60 monthly budget records
-
-### Database
-
-Financial records are stored in PostgreSQL under the `finance` schema.
-
-The `reporting` schema contains the following analytical views:
-
-| View | Purpose |
-|---|---|
-| `vw_trial_balance` | Debit and credit balance analysis |
-| `vw_profit_loss` | Detailed income and expenditure |
-| `vw_profit_loss_summary` | Financial performance summary |
-| `vw_balance_sheet` | Assets, liabilities, and equity |
-| `vw_budget_vs_actual` | Budget and actual comparison |
-| `vw_department_variance` | Department-level expenditure analysis |
-
-### Verified Financial Results
-
-| Metric | Result |
-|---|---:|
-| Total Revenue | ₹2,05,20,195.06 |
-| Total Expenses | ₹2,10,53,020.91 |
-| Net Loss | ₹5,32,825.85 |
-| Net Profit Margin | -2.60% |
-| Budget | ₹2,05,05,477.89 |
-| Actual Expenses | ₹2,10,53,020.91 |
-| Unfavorable Budget Variance | ₹5,47,543.02 |
-
-The balance sheet has been validated, with total assets matching total liabilities and equity.
-
-## 6. Credit Risk Analytics Module
-
-The credit risk module uses the UCI Default of Credit Card Clients dataset.
-
-### Dataset Information
-
-- Original records: 30,000
-- Features used: 23
-- Missing values: 0
-- Duplicate records: 0
-- Training records: 24,000
-- Testing records: 6,000
-
-### Processing Workflow
-
-1. Dataset inspection and preprocessing.
-2. Stratified training and testing split.
-3. Exploratory Data Analysis.
-4. Weight of Evidence transformation.
-5. Information Value calculation.
-6. Logistic Regression model training.
-7. Model performance evaluation.
-8. Customer credit score generation.
-9. Risk categorization and validation.
+- 30,000 original records.
+- 23 features used.
+- 24,000 training records.
+- 6,000 testing records.
+- WoE and IV-based feature analysis.
+- Logistic Regression classification.
+- Credit scorecard and risk category validation.
 
 ### Model Performance
 
@@ -156,73 +128,73 @@ The credit risk module uses the UCI Default of Credit Card Clients dataset.
 | ROC-AUC | 0.7658 |
 | PR-AUC | 0.5351 |
 
-### Credit Scorecard
+The credit risk model is an academic demonstration and is not intended for production lending decisions. Its predicted risk estimates should not be interpreted as calibrated real-world default probabilities.
 
-Customer scores are generated on an illustrative scale of 300–850.
+### Project Documentation
 
-| Risk Category | Model Risk Threshold |
-|---|---|
-| Low Risk | Below 15% |
-| Medium Risk | 15% to below 35% |
-| High Risk | 35% and above |
+Refer to the `README.md`, `docs/`, `database/`, `src/`, `models/`, `dashboards/`, `tests/`, and `evidence/` directories in the DA-04 branch.
 
-The scorecard and risk category outputs are validated against the held-out test dataset.
+[View DA-04 Source Code and Documentation](https://github.com/ShouvikSF-24/NEXVIA-PROJECTS/tree/DA-04)
 
-**Important:** The model is an academic demonstration, not a production lending decision system. Because class weighting is used, its predicted risk estimates should not be interpreted as calibrated real-world default probabilities.
+---
 
-## 7. Running the Credit Risk Pipeline
+# Repository Structure
 
-Activate the virtual environment:
+This repository maintains two independent Git branches rather than placing both projects inside separate folders.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+| Git Branch | Project | Main Directories |
+|---|---|---|
+| `DA-03` | SupplyPulse | airflow, app, data, docs, models, reports, sql, src, tests |
+| `DA-04` | Financial Analytics | dashboards, data, database, docs, evidence, models, src, tests |
+
+Each branch contains its own source code, README, configuration, documentation, and project evidence.
+
+To inspect a project, select its corresponding branch from the GitHub branch selector.
+# Getting Started
+
+Clone the required project branch independently.
+
+### DA-03
+
+```bash
+git clone -b DA-03 https://github.com/ShouvikSF-24/NEXVIA-PROJECTS.git
+cd NEXVIA-PROJECTS
+pip install -r requirements.txt
 ```
 
-Run the following modules in sequence:
+Refer to the DA-03 README for environment configuration, Docker services, Airflow workflows, and dashboard execution.
 
-```powershell
-python -m src.risk.prepare_credit_data
-python -m src.risk.calculate_woe_iv
-python -m src.risk.train_credit_model
-python -m src.risk.generate_credit_scorecard
-python -m src.risk.validate_credit_risk_pipeline
+### DA-04
+
+```bash
+git clone -b DA-04 https://github.com/ShouvikSF-24/NEXVIA-PROJECTS.git
+cd NEXVIA-PROJECTS
+pip install -r requirements.txt
 ```
 
-The generated processed datasets, model artifacts, evaluation results, scorecards, and validation reports are stored under `data/processed/`, `data/outputs/`, and `models/`.
+Refer to the DA-04 README and documentation for database setup, financial analytics, Excel reporting, and credit risk pipeline execution.
 
-## 8. Documentation
+### Configuration and Security
 
-Additional project documentation is available in the `docs/` directory.
+- Use the provided `.env.example` files where applicable.
+- Configure local database credentials and environment variables.
+- Never commit passwords, API keys, or private credentials.
+- Follow the project-specific documentation before executing workflows.
 
-- `credit_dataset_profile.txt` – Dataset inspection and profiling.
-- `credit_risk_methodology.md` – Credit risk methodology and implementation.
-- `credit_risk_results.md` – Model evaluation and validation results.
+---
 
-## 9. Current Development Status
+# Project Deliverables
 
-| Component | Status |
-|---|---|
-| Synthetic financial data generation | Completed |
-| PostgreSQL financial database | Completed |
-| Financial reporting SQL views | Completed |
-| Credit dataset preprocessing | Completed |
-| EDA and WoE/IV analysis | Completed |
-| Logistic Regression model | Completed |
-| Customer credit scorecard | Completed |
-| Credit risk validation | Completed |
-| Project documentation | In Progress |
-| Excel financial reporting | Pending |
-| Power BI dashboards | Pending |
-| Final testing and presentation evidence | Pending |
+Both branches contain their respective source code, project documentation, database scripts, analytical outputs, and available testing or execution evidence.
 
-## 10. Limitations and Future Enhancements
+The repository is maintained as a public project portfolio for technical review and evaluation.
 
-- Evaluate additional classification models.
-- Investigate feature importance and high Information Value variables.
-- Calibrate predicted credit risk estimates.
-- Develop interactive financial and credit risk dashboards.
-- Add automated reporting and scheduled data refresh capabilities.
+## Disclaimer
 
-## 11. Disclaimer
+These projects are developed for educational and analytical demonstration purposes. Financial records used in DA-04 are synthetic. Predictive outputs and analytical models should not be treated as professional financial or lending advice.
 
-This project is developed for educational and analytical demonstration purposes. Financial records are synthetic, and the credit risk model is not intended for actual lending, credit approval, or financial decision-making.
+---
+
+**Repository:** [ShouvikSF-24/NEXVIA-PROJECTS](https://github.com/ShouvikSF-24/NEXVIA-PROJECTS)
+
+**Projects:** DA-03 SupplyPulse | DA-04 Financial Analytics and Risk Reporting System
