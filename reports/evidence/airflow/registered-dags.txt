@@ -1,0 +1,23 @@
+﻿docker : /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing 
+metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the 
+timer and timing metrics in milliseconds.
+At line:14 char:1
++ docker compose exec -T airflow airflow dags list 2>&1 |
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/home/airflow/....n milliseconds.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/home/airflow/.local/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in 
+seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing 
+metrics in milliseconds.
+[2026-11-24T11:18:48.142+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.schemas
+[2026-11-24T11:18:48.150+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.tables
+[2026-11-24T11:18:48.151+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.types
+[2026-11-24T11:18:48.151+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.constraints
+[2026-11-24T11:18:48.152+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.defaults
+[2026-11-24T11:18:48.152+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.comments
+dag_id                        | fileloc                                   | owners  | is_paused
+==============================+===========================================+=========+==========
+supplypulse_hourly_monitoring | /opt/airflow/dags/supplypulse_hourly.py   | airflow | False    
+supplypulse_monthly_forecast  | /opt/airflow/dags/supplypulse_forecast.py | airflow | False    
+                                                                                               

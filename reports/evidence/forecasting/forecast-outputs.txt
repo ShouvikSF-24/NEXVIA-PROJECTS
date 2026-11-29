@@ -1,0 +1,8 @@
+﻿
+Name                    Length LastWriteTime      
+----                    ------ -------------      
+demand_forecasts.csv      4719 24-11-2026 15:02:38
+forecast_evaluation.csv  10220 24-11-2026 15:02:38
+
+
+

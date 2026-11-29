@@ -1,0 +1,26 @@
+﻿docker : /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing 
+metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the 
+timer and timing metrics in milliseconds.
+At line:17 char:1
++ docker compose exec -T airflow airflow dags list-runs -d supplypulse_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/home/airflow/....n milliseconds.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/home/airflow/.local/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in 
+seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing 
+metrics in milliseconds.
+[2026-11-24T11:19:08.521+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.schemas
+[2026-11-24T11:19:08.526+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.tables
+[2026-11-24T11:19:08.527+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.types
+[2026-11-24T11:19:08.528+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.constraints
+[2026-11-24T11:19:08.528+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.defaults
+[2026-11-24T11:19:08.529+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.comments
+dag_id                        | run_id                                   | state   | execution_date                   | start_date                       | end_date                        
+==============================+==========================================+=========+==================================+==================================+=================================
+supplypulse_hourly_monitoring | scheduled__2026-11-24T10:00:00+00:00     | success | 2026-11-24T10:00:00+00:00        | 2026-11-24T11:00:01.918281+00:00 | 2026-11-24T11:01:00.893852+00:00
+supplypulse_hourly_monitoring | scheduled__2026-11-24T09:00:00+00:00     | success | 2026-11-24T09:00:00+00:00        | 2026-11-24T10:00:01.551525+00:00 | 2026-11-24T10:01:08.326824+00:00
+supplypulse_hourly_monitoring | manual__2026-11-24T08:19:02.929138+00:00 | success | 2026-11-24T08:19:02.929138+00:00 | 2026-11-24T08:19:05.508273+00:00 | 2026-11-24T08:20:21.210515+00:00
+supplypulse_hourly_monitoring | scheduled__2026-11-24T08:00:00+00:00     | success | 2026-11-24T08:00:00+00:00        | 2026-11-24T09:00:01.977608+00:00 | 2026-11-24T09:03:09.869172+00:00
+supplypulse_hourly_monitoring | scheduled__2026-11-24T07:00:00+00:00     | success | 2026-11-24T07:00:00+00:00        | 2026-11-24T08:17:03.866282+00:00 | 2026-11-24T08:17:51.850250+00:00
+                                                                                                                                                                                           

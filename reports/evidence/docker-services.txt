@@ -1,0 +1,3 @@
+﻿NAME                   IMAGE                 COMMAND                  SERVICE   CREATED       STATUS                 PORTS
+supplypulse-airflow    supplypulse-airflow   "/usr/bin/dumb-init ΓÇª"   airflow   2 hours ago   Up 2 hours             127.0.0.1:8080->8080/tcp
+supplypulse-postgres   postgres:16-alpine    "docker-entrypoint.sΓÇª"   db        7 days ago    Up 4 hours (healthy)   127.0.0.1:5432->5432/tcp
