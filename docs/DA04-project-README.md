@@ -222,7 +222,7 @@ The checked-in SQL dump is `database/schema/da04_schema.sql`. It defines the `fi
 **Important:** Do not recreate or overwrite an existing working DA-04 database. The following is a fresh-environment outline only. First ensure Docker Desktop and the PostgreSQL container are running, and confirm that the target database does not already exist. Create the database using your PostgreSQL administration tool, then restore the schema dump:
 
 ```powershell
-docker exec -i supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics < database/schema/da04_schema.sql
+cmd /c "docker exec -i supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics < database\\schema\\da04_schema.sql"
 ```
 
 For a fresh database that needs the synthetic financial rows, generate the CSV source files:
@@ -231,7 +231,28 @@ For a fresh database that needs the synthetic financial rows, generate the CSV s
 python -m src.data.generate_financial_data
 ```
 
-Then import `data/raw/financial/accounts.csv`, `departments.csv`, `journal_entries.csv`, and `budgets.csv` into the matching `finance` tables. The SQL dump creates the tables and views but does not load these CSVs. The journal table has a generated identity column `line_id`; omit that column when importing journal rows. Verify the six views return records before continuing.
+Copy the generated files into the running PostgreSQL container, then load them into the matching tables. Run the following commands in order:
+
+```powershell
+docker cp .\data\raw\financial\accounts.csv supplypulse-postgres:/tmp/da04_accounts.csv
+docker cp .\data\raw\financial\departments.csv supplypulse-postgres:/tmp/da04_departments.csv
+docker cp .\data\raw\financial\journal_entries.csv supplypulse-postgres:/tmp/da04_journal_entries.csv
+docker cp .\data\raw\financial\budgets.csv supplypulse-postgres:/tmp/da04_budgets.csv
+
+docker exec supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics -c "\copy finance.accounts (account_code, account_name, account_type, normal_balance) FROM '/tmp/da04_accounts.csv' WITH (FORMAT csv, HEADER true)"
+docker exec supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics -c "\copy finance.departments (department_id, department_name) FROM '/tmp/da04_departments.csv' WITH (FORMAT csv, HEADER true)"
+docker exec supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics -c "\copy finance.journal_entries (journal_id, entry_date, department_id, description, account_code, debit, credit) FROM '/tmp/da04_journal_entries.csv' WITH (FORMAT csv, HEADER true)"
+docker exec supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics -c "\copy finance.budgets (budget_id, budget_month, department_id, budget_amount, currency) FROM '/tmp/da04_budgets.csv' WITH (FORMAT csv, HEADER true)"
+```
+
+The journal import deliberately omits the generated identity column `line_id`. After loading, verify that the financial tables and reporting views contain data:
+
+```powershell
+docker exec supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics -c "SELECT 'accounts' AS table_name, COUNT(*) FROM finance.accounts UNION ALL SELECT 'departments', COUNT(*) FROM finance.departments UNION ALL SELECT 'journal_entries', COUNT(*) FROM finance.journal_entries UNION ALL SELECT 'budgets', COUNT(*) FROM finance.budgets"
+docker exec supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics -c "SELECT 'vw_profit_loss' AS view_name, COUNT(*) FROM reporting.vw_profit_loss UNION ALL SELECT 'vw_profit_loss_summary', COUNT(*) FROM reporting.vw_profit_loss_summary UNION ALL SELECT 'vw_balance_sheet', COUNT(*) FROM reporting.vw_balance_sheet UNION ALL SELECT 'vw_budget_vs_actual', COUNT(*) FROM reporting.vw_budget_vs_actual UNION ALL SELECT 'vw_department_variance', COUNT(*) FROM reporting.vw_department_variance UNION ALL SELECT 'vw_trial_balance', COUNT(*) FROM reporting.vw_trial_balance"
+```
+
+Do not run the generator/import sequence against a database that already contains the DA-04 rows; it is intended for a fresh empty database and would create duplicate data if repeated.
 
 The repository's reporting scripts are hard-coded to the database/container/user values above; they do not read a `.env` file. Do not assume changing `.env` changes those connection settings.
 
