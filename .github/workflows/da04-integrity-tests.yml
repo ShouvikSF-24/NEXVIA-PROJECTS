@@ -1,0 +1,24 @@
+name: DA-04 Deliverable Integrity
+
+on:
+  push:
+    branches:
+      - DA-04
+  pull_request:
+    branches:
+      - DA-04
+
+jobs:
+  integrity-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Run database-independent integrity tests
+        run: python -m unittest discover -s tests -v
