@@ -10,7 +10,7 @@
 
 The Financial Analytics and Risk Reporting System is an end-to-end data analytics project designed to analyze organizational financial performance, monitor budget variances, and evaluate customer credit risk.
 
-The system combines Python-based data processing and machine learning, PostgreSQL financial reporting, Excel-based financial analysis, and Power BI dashboards.
+The system combines Python-based data processing and machine learning, PostgreSQL financial reporting, Excel-based financial analysis, and interactive HTML dashboards.
 
 The project uses synthetic financial records for FinCore Technologies Pvt. Ltd. and the UCI Default of Credit Card Clients dataset for credit risk analysis.
 
@@ -40,41 +40,63 @@ The project uses synthetic financial records for FinCore Technologies Pvt. Ltd. 
 | Development Environment | VS Code |
 | Version Control | Git, GitHub |
 
+## 3.1 Solution Architecture
+
+The solution has two connected analytical workstreams:
+
+```mermaid
+flowchart TD
+    A[Synthetic financial CSV files] --> B[PostgreSQL finance tables]
+    S[da04_schema.sql] --> B
+    B --> C[PostgreSQL reporting views]
+    C --> D[Python reporting export]
+    D --> E[Financial dashboard CSV outputs]
+    C --> F[Excel workbook builder]
+    A --> F
+    E --> G[Financial HTML dashboard]
+    F --> H[Excel and Power Pivot workbook]
+
+    I[UCI credit default XLS] --> J[Credit data preparation]
+    J --> K[Train and test datasets]
+    K --> L[WoE and IV transformation]
+    L --> M[Logistic Regression]
+    M --> N[Credit risk scorecard]
+    N --> O[Pipeline validation]
+    M --> P[Credit risk HTML dashboard]
+    N --> P
+    O --> P
+```
+
+The SQL dump defines database objects; synthetic financial rows are supplied separately in `data/raw/financial/` and loaded into the finance tables. The reporting export reads the PostgreSQL views. The credit-risk pipeline reads the bundled UCI workbook and writes its processed data, model, scorecard, and validation outputs to the repository.
+
 ## 4. Project Structure
 
 ```text
 DA04-Financial-Analytics/
-│
 ├── data/
 │   ├── raw/
 │   │   ├── credit_default/
 │   │   └── financial/
 │   ├── processed/
-│   │   ├── credit_default/
-│   │   └── financial/
+│   │   └── credit_default/
 │   └── outputs/
-│
+│       ├── credit_risk_eda/
+│       ├── credit_risk_model/
+│       └── financial_dashboard/
 ├── database/
-│   ├── schema/
-│   └── sql/
-│
+│   └── schema/
 ├── dashboards/
 │   ├── excel/
-│   └── power_bi/
-│
+│   └── html/
 ├── docs/
-│
+├── evidence/
 ├── models/
 │   └── credit_risk/
-│
 ├── src/
 │   ├── data/
-│   ├── finance/
-│   ├── risk/
-│   └── reporting/
-│
+│   ├── reporting/
+│   └── risk/
 ├── tests/
-│
 ├── requirements.txt
 └── README.md
 ```
