@@ -330,6 +330,16 @@ The commands above check file presence only; database correctness and model qual
 - **Credit preprocessing cannot find the workbook:** confirm `data/raw/credit_default/credit_card_default.xls` exists in the cloned branch.
 - **Existing Excel/HTML outputs:** dashboard scripts may refuse to overwrite existing output files; preserve a copy before rebuilding.
 
+## 7.7 Automated Smoke Tests
+
+The DA-04 branch includes lightweight, database-independent integrity tests under `tests/`. From the repository root, run:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+These tests check the presence of key deliverables, financial P&L arithmetic, balance-sheet equality, saved credit-risk metrics and validation status, scorecard ranges and risk categories, HTML/Excel artifact readability, database schema objects, and dashboard screenshots. They validate the checked-in outputs; they do not recreate the PostgreSQL database or retrain the model.
+
 ## 8. Documentation
 
 Additional project documentation is available in the `docs/` directory.
@@ -354,6 +364,7 @@ Additional project documentation is available in the `docs/` directory.
 | Interactive credit risk HTML dashboard | Completed |
 | Project documentation and run instructions | Included in the `docs/` directory |
 | Dashboard and execution evidence | Included in the `evidence/` directory |
+| DA-04 deliverable integrity smoke tests | Included under `tests/`; run with Python unittest |
 
 The SQL dump contains database definitions; the synthetic financial rows are supplied separately as CSV files under `data/raw/financial/`. Refer to Section 7.2 for the fresh-database loading procedure.
 
