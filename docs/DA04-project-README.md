@@ -190,6 +190,125 @@ python -m src.risk.validate_credit_risk_pipeline
 
 The generated processed datasets, model artifacts, evaluation results, scorecards, and validation reports are stored under `data/processed/`, `data/outputs/`, and `models/`.
 
+
+## 7.1 Environment Setup (Windows PowerShell)
+
+Run commands from the repository root, `NEXVIA-PROJECTS`, after cloning the `DA-04` branch.
+
+```powershell
+git clone -b DA-04 https://github.com/ShouvikSF-24/NEXVIA-PROJECTS.git
+cd NEXVIA-PROJECTS
+
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+The project dependencies are listed in the root `requirements.txt`. The credit-risk preprocessing script reads the supplied workbook at `data/raw/credit_default/credit_card_default.xls`; that file is included in this branch.
+
+To confirm the active interpreter and installed dependencies:
+
+```powershell
+python --version
+pip check
+```
+
+## 7.2 Financial Database Setup
+
+The checked-in SQL dump is `database/schema/da04_schema.sql`. It defines the `finance` and `reporting` schemas, finance tables, and reporting views. It does **not** include the financial table rows. The Python reporting scripts expect a PostgreSQL database named `da04_financial_analytics`, accessible inside the Docker container `supplypulse-postgres` as user `supplypulse_user`.
+
+**Important:** Do not recreate or overwrite an existing working DA-04 database. The following is a fresh-environment outline only. First ensure Docker Desktop and the PostgreSQL container are running, and confirm that the target database does not already exist. Create the database using your PostgreSQL administration tool, then restore the schema dump:
+
+```powershell
+docker exec -i supplypulse-postgres psql -U supplypulse_user -d da04_financial_analytics < database/schema/da04_schema.sql
+```
+
+For a fresh database that needs the synthetic financial rows, generate the CSV source files:
+
+```powershell
+python -m src.data.generate_financial_data
+```
+
+Then import `data/raw/financial/accounts.csv`, `departments.csv`, `journal_entries.csv`, and `budgets.csv` into the matching `finance` tables. The SQL dump creates the tables and views but does not load these CSVs. The journal table has a generated identity column `line_id`; omit that column when importing journal rows. Verify the six views return records before continuing.
+
+The repository's reporting scripts are hard-coded to the database/container/user values above; they do not read a `.env` file. Do not assume changing `.env` changes those connection settings.
+
+## 7.3 Financial Outputs and Workbook
+
+Once the six PostgreSQL reporting views are populated, export their results:
+
+```powershell
+python -m src.reporting.export_financial_dashboard
+```
+
+This exports six CSV files to `data/outputs/financial_dashboard/`. The exporter intentionally refuses to overwrite an existing export file. Move or back up existing exports before regenerating them.
+
+Build the Excel workbook:
+
+```powershell
+python -m src.reporting.build_financial_workbook
+```
+
+The workbook is written to `dashboards/excel/FinCore_Financial_Analytics.xlsx`. The script reads both the financial source CSVs and the PostgreSQL reporting views. Open the workbook in Microsoft Excel to inspect its worksheets and Power Pivot model.
+
+Build the financial HTML dashboard:
+
+```powershell
+python -m src.reporting.build_financial_dashboard
+```
+
+The output is `dashboards/html/financial_analytics_dashboard.html`. Open that HTML file in a browser. The dashboard builder expects all six financial dashboard CSV exports to exist and refuses to overwrite an existing dashboard file.
+
+## 7.4 Credit Risk Model Outputs and Dashboard
+
+Run the credit-risk pipeline in the exact order shown below. The preprocessing step reads the bundled `.xls` dataset; subsequent steps consume the outputs of the preceding steps.
+
+```powershell
+python -m src.risk.prepare_credit_data
+python -m src.risk.calculate_woe_iv
+python -m src.risk.train_credit_model
+python -m src.risk.generate_credit_scorecard
+python -m src.risk.validate_credit_risk_pipeline
+```
+
+Outputs are written under `data/processed/credit_default/`, `data/outputs/credit_risk_eda/`, `data/outputs/credit_risk_model/`, and `models/credit_risk/`.
+
+Build the credit-risk HTML dashboard after the model, scorecard, and validation outputs exist:
+
+```powershell
+python -m src.risk.build_credit_risk_dashboard
+```
+
+The dashboard is written to `dashboards/html/credit_risk_dashboard.html`; open it in a browser.
+
+## 7.5 Verification Checklist
+
+From the repository root, verify the key outputs:
+
+```powershell
+Test-Path .\.venv\Scripts\python.exe
+Test-Path .\data\raw\credit_default\credit_card_default.xls
+Test-Path .\data\outputs\financial_dashboard\profit_loss.csv
+Test-Path .\data\outputs\financial_dashboard\balance_sheet.csv
+Test-Path .\data\outputs\credit_risk_model\model_metrics.json
+Test-Path .\data\outputs\credit_risk_model\customer_credit_scorecard.csv
+Test-Path .\dashboards\html\financial_analytics_dashboard.html
+Test-Path .\dashboards\html\credit_risk_dashboard.html
+```
+
+The commands above check file presence only; database correctness and model quality should be checked using the project's validation outputs and documentation.
+
+## 7.6 Common Setup Notes
+
+- **PowerShell activation is blocked:** run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in the current PowerShell window, then activate the environment again.
+- **Database connection fails:** confirm Docker Desktop is running, the `supplypulse-postgres` container is healthy, and `da04_financial_analytics` exists with the expected user access.
+- **Reporting export says the file already exists:** this is an intentional overwrite guard. Back up or move the existing CSV before running the export again.
+- **Dashboard says a source file is missing:** run the upstream export or model pipeline step first, as appropriate.
+- **Credit preprocessing cannot find the workbook:** confirm `data/raw/credit_default/credit_card_default.xls` exists in the cloned branch.
+- **Existing Excel/HTML outputs:** dashboard scripts may refuse to overwrite existing output files; preserve a copy before rebuilding.
+
 ## 8. Documentation
 
 Additional project documentation is available in the `docs/` directory.
