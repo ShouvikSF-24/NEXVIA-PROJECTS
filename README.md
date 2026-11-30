@@ -132,7 +132,11 @@ The credit risk model is an academic demonstration and is not intended for produ
 
 ### Project Documentation
 
-Refer to the `README.md`, `docs/`, `database/`, `src/`, `models/`, `dashboards/`, `tests/`, and `evidence/` directories in the DA-04 branch.
+For setup prerequisites, database initialization, financial CSV loading, report generation, credit-risk model execution, and verification commands, follow the dedicated guide:
+
+[DA-04 Setup and Execution Guide](docs/DA04-project-README.md)
+
+The branch also contains the `database/`, `src/`, `models/`, `dashboards/`, `tests/`, and `evidence/` directories.
 
 [View DA-04 Source Code and Documentation](https://github.com/ShouvikSF-24/NEXVIA-PROJECTS/tree/DA-04)
 
